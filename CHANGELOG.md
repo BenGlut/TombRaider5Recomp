@@ -2,6 +2,11 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
-## 0.0.1 - not released
+## 0.1.0
 
-- Project folder and settings. Nothing was built or played.
+First version.
+
+- The game starts, shows its title and plays its first level, the streets of Rome, on macOS, with the sound of the disc and the free
+  OpenBIOS: no BIOS file to find.
+- A game saved on the memory card loads again after a restart.
+- A kit for macOS, Windows and Linux: the game is built on your computer from your own disc (Europe, French, SLES-03333).

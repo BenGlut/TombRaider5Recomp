@@ -35,6 +35,15 @@
 - One region fails to compile every time: 0x0007F000 (part of the program's own code, functions 0x7FD48 to 0x7FF88, "1 unsupported"). It
   stays interpreted (4.7 million instructions of the 215) and the log then says, wrongly, that nothing is compiled. To be studied.
 
+## Save and load (2026-12-28, BB8, `tools/run/rome.sh`): proven
+
+- Rome, 1800 frames standing: 1,211,537 audible SPU frames, 1,504,130 from the CD (XA), 0 underruns; 49.8 VBlanks a second (hidden window).
+- Save: SELECT, LEFT (Sauvegarder), CROSS, first empty slot; `BESLES-03333` is on the card ("Les rues de Rome").
+- New start: title, DOWN (Chargement, there once the card holds a save), CROSS: Lara is back at the walked position (x 46592, z 33002 after
+  the walk, 30080 at the start). 0 underruns after the load.
+- Unknown dispatches 0; 9.2 and 6.0 million instructions interpreted (the compiled modules were kept from the run before).
+- The title: the logo fills the copyright screen first, which takes no press; a demo starts when the title is left alone.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4480. The disc is read from `ISO/`, which git ignores.
