@@ -17,11 +17,11 @@
 
 | Area | State |
 |---|---|
-| **Levels** | TO CHECK |
+| **Levels** | The first level, the streets of Rome, starts and is walked. It was not finished, and the other levels are not tested yet |
 | **Speed** | TO CHECK |
 | **Sound** | TO CHECK |
-| **Memory card** | TO CHECK |
-| **BIOS** | None to find: the free OpenBIOS is built in (TO CHECK) |
+| **Memory card** | A game saved in the first level, then loaded after a restart |
+| **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
 tested. Tell us how far you get: [open an issue](https://github.com/BenGlut/TombRaider5Recomp/issues) with your system and the place

@@ -46,10 +46,30 @@ text = "The free OpenBIOS is in the kit: no BIOS file to look for"
 
 [[controls]]
 pad = "D-pad"
-action = "Move; move in the menus"
+action = "Move; choose in the menus"
+
+[[controls]]
+pad = "Cross"
+action = "Action; confirm in the menus"
+
+[[controls]]
+pad = "Select"
+action = "Inventory, where the game is saved"
+
+[[controls]]
+pad = "Start"
+action = "Pause"
 
 [[status]]
-area = "The whole game"
+area = "Title and first level (the streets of Rome), with sound"
+state = "Works, played by a script on macOS; the level was not finished"
+
+[[status]]
+area = "Memory card: a game saved, then loaded after a restart"
+state = "Works, played by a script on macOS"
+
+[[status]]
+area = "The other levels"
 state = "Not tested yet"
 
 [[status]]
@@ -57,4 +77,4 @@ area = "A real controller"
 state = "Not tested yet"
 
 [[known_issues]]
-text = "Not played yet."
+text = "So far the game has only been played by a script on macOS, not by a person."
