@@ -25,7 +25,7 @@ def sound(label, n=1800):
 def speed(n=500):
     a, t = frame(), time.time(); time.sleep(n / 50); say(f'{(frame() - a) / (time.time() - t):.1f} VBlanks a second (PAL: 50)')
 def interpreted(): d = call('dirty_ram_stats'); say('interpreted:', d['insns_run'], 'instructions; unknown dispatches:', call('dispatch_stats')['miss_total'])
-LOGO = 0.08
+LOGO, SCREEN = 0.08, 0.2            # the title; above 0.2 is the copyright screen, whose logo fills the picture and takes no press
 def gold(path):
     """The share of golden pixels in the top quarter of a picture: the game's logo, which the title has and no film, demo or level has."""
     d = open(path, 'rb').read(); i, z = 8, b''
@@ -52,9 +52,9 @@ def title():
     """Skips the films with START until the logo is there twice, two seconds apart. CROSS is pressed by the caller, only on the title."""
     for n in range(120):
         first = gold(shot('look'))
-        if first > LOGO:
+        if LOGO < first < SCREEN:
             frames(100); second = gold(shot('look'))
-            if second > LOGO: say(f'title: golden share {first:.3f} then {second:.3f}'); frames(150); shot('title'); return
+            if LOGO < second < SCREEN: say(f'title: golden share {first:.3f} then {second:.3f}'); frames(150); shot('title'); return
         elif n > 3: press('START', hold=6, after=0)
         frames(150)
     fail('the title was never seen')
@@ -63,8 +63,11 @@ if mode == 'save' and saved(): fail('the test card already holds a save: set sav
 if mode == 'load' and not saved(): fail('no save on the test card: run angkor.py save first')
 call('turbo', enabled=0); frames(200); title(); call('turbo', enabled=1)
 if mode == 'save':
-    press('CROSS', hold=8, after=30); frames(9000); call('turbo', enabled=0); frames(120); shot('level'); vram(); dump('start'); sound('level'); speed()
-    press('UP', hold=100, after=400); shot('walked'); dump('walked')          # walk forward, then let the camera settle
+    press('CROSS', hold=8, after=30)
+    for _ in range(8): frames(500); press('CROSS', hold=8, after=0)          # skips the film and the opening scenes; in the level it does nothing
+    frames(900); call('turbo', enabled=0); frames(120); shot('level'); vram(); dump('start'); sound('level'); speed()
+    press('UP', hold=100, after=400); shot('walked'); dump('walked')
+    if pixels(glob.glob(f'{OUT}/*-level.png')[-1]) == pixels(glob.glob(f'{OUT}/*-walked.png')[-1]): fail('Lara did not move: not in the level')
     press('SELECT', hold=8, after=150); press('LEFT', hold=8, after=120); shot('inv-save')
     press('CROSS', hold=8, after=240); shot('card-1')
     for i in range(2, 7):
