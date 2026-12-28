@@ -52,6 +52,12 @@
   0 underruns, unknown dispatches 0, at most 253 MB of memory.
 - With the volume at 0 the `host` tap counts no audible sample: rule C46 is met with the seconds the device took, which the tools now print.
 
+## 30 minutes from the macOS kit (2026-12-28, SKYNET, `tools/run/player.sh ... play soak`): passed
+
+- 30.3 minutes in the first street of Rome after loading the save: the slowest minute 49.74 VBlanks a second, 0 sound underruns, the real sound
+  device took 1.000 of the time (volume 0), unknown dispatches 0, at most 250 MB of memory, 84.6 million instructions interpreted.
+- The script's moves keep Lara near the start of that street: it says nothing about the rest of the level.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4480. The disc is read from `ISO/`, which git ignores.

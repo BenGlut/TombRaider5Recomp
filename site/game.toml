@@ -27,14 +27,14 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
+time = "about 3 minutes"
 memory = ""
-measured_on = ""
+measured_on = "Mac mini M4"
 
 [systems]
-macos = "not tested"
-windows = "not tested"
-linux = "not tested"
+macos = "played"
+windows = "built"
+linux = "built"
 
 [[adds]]
 id = "computer"
@@ -62,7 +62,7 @@ action = "Pause"
 
 [[status]]
 area = "Title and first level (the streets of Rome), with sound"
-state = "Works, played by a script on macOS; the level was not finished"
+state = "Works at full speed for 30 minutes in the first street, played by a script on macOS; the level was not finished"
 
 [[status]]
 area = "Memory card: a game saved, then loaded after a restart"

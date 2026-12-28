@@ -17,9 +17,9 @@
 
 | Area | State |
 |---|---|
-| **Levels** | The first level, the streets of Rome, starts and is walked. It was not finished, and the other levels are not tested yet |
-| **Speed** | TO CHECK |
-| **Sound** | TO CHECK |
+| **Levels** | The first level, the streets of Rome, starts and is walked; the 30-minute test stayed in its first street. The level was not finished, and the other levels are not tested yet |
+| **Speed** | Full speed of the French console through 30 minutes on an Apple Silicon Mac mini (49.7 of 50 steps a second in the slowest minute) |
+| **Sound** | Music and effects of the disc, with no gap in those 30 minutes |
 | **Memory card** | A game saved in the first level, then loaded after a restart |
 | **BIOS** | None to find: the free OpenBIOS is built in |
 
@@ -35,7 +35,7 @@ in the game.
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| TO CHECK | Built automatically, not yet played | TO CHECK |
+| Installed and played by a script | Built automatically, not yet played | Built automatically, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/TombRaider5Recomp/releases/latest)**. Unzip yours into a folder
 of its own, for example `Documents/TombRaiderChronicles`.
@@ -68,7 +68,7 @@ brew install cmake ninja python
 1. In the folder you unzipped, open **`Tomb_Raider_Chronicles`** (`Tomb_Raider_Chronicles.exe` on Windows).
 2. If the window asks for the build tools first, click **Check tools**.
 3. Click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
-4. Click **Generate & rebuild…** and wait: TO CHECK.
+4. Click **Generate & rebuild…** and wait: about 3 minutes on a recent Apple Silicon Mac, longer on an older computer.
 5. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed

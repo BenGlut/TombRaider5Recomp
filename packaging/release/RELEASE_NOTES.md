@@ -1,9 +1,8 @@
-Not released yet. The release workflow stops while this line is here: TO CHECK
-
 Tomb Raider Chronicles (Europe, French, SLES-03333) as a native program, built on your computer from your own disc. **First version**: a
 script played it on macOS, no person yet.
 
-- TO CHECK: what was played, speed and sound, save and load.
+- The title, a new game into the streets of Rome, 30 minutes in its first street at the full speed of the console with the sound of the disc,
+  a save on the memory card and its load after a restart. No level was finished, and the other levels are not tested.
 
 **You need your own disc**, as a `.cue` file with its `.bin` file. **No BIOS file is needed**: the free OpenBIOS is in the kit. No game
 code, picture, sound or BIOS of Sony is in it.
@@ -13,8 +12,8 @@ code, picture, sound or BIOS of Sony is in it.
 
 | Tested | macOS (Apple Silicon) | Windows | Linux |
 |---|---|---|---|
-| Kit set up from a disc | TO CHECK | not tested | TO CHECK |
-| First level, 30 minutes, full speed, no sound gap | TO CHECK | not tested | not tested |
-| Save, quit, load | TO CHECK | not tested | not tested |
+| Kit set up from a disc | yes | not tested | not tested |
+| First street of Rome, 30 minutes, full speed, no sound gap | yes | not tested | not tested |
+| Save, quit, load | yes | not tested | not tested |
 
 Unofficial fan project, not connected to the owners of Tomb Raider. Keep the built game for yourself.
