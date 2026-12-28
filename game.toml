@@ -1,0 +1,54 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Tomb Raider Chronicles"
+id = "SLES-03333"
+players = 1
+exe = "disc/SLES_033.33"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x00010000"
+entry_pc = "0x000766B4"
+text_size = "0x00094000"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tomb Raider - Sur les Traces de Lara Croft (France).bin"
+cue_name = "Tomb Raider - Sur les Traces de Lara Croft (France).cue"
+boot_exe = "SLES_033.33"
+known_boot_sha256 = ["f67f74b734026fc3e73a4d1b6c67265643f0565c151b7aebba718c962f1056c4"]
+known_sizes = [651974400]
+known_md5 = [
+  "45d4d313a27802bfe2e5868ffbe17f23",
+]
+known_sha1 = [
+  "887ff14496262e738a9a109b28a80f72690f2b4d",
+]
+known_crc32 = [
+  "1191ac00",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Tomb Raider Chronicles Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 1
+required_disc_fp = "ae054a36874fab7c836ac3ac7310df0eed58e7187b335b7c19e5e897e50e459a"

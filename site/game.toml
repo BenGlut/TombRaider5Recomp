@@ -1,0 +1,44 @@
+schema = 1
+id = "tomb-raider-chronicles"
+name = "Tomb Raider Chronicles Recompiled"
+original = "Tomb Raider Chronicles"
+year = 2000
+serial = "SLES-03333"
+region = "Europe (PAL)"
+languages = ["fr"]
+summary = "Tomb Raider Chronicles, from your own disc."
+saves = "saves` / `build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 1
+chd = false
+note = ""
+
+[exe]
+macos = "Tomb_Raider_Chronicles"
+windows = "Tomb_Raider_Chronicles.exe"
+linux = "Tomb_Raider_Chronicles"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = ""
+memory = ""
+measured_on = ""
+
+[systems]
+macos = "not tested"
+windows = "not tested"
+linux = "not tested"
+
+[[status]]
+area = "The whole game"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "Not built or played yet."

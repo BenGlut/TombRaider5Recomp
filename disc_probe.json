@@ -1,0 +1,31 @@
+{
+  "cue_path": "ISO/Tomb Raider - Sur les Traces de Lara Croft (France).cue",
+  "cue_name": "Tomb Raider - Sur les Traces de Lara Croft (France).cue",
+  "bin_name": "Tomb Raider - Sur les Traces de Lara Croft (France).bin",
+  "track_count": 1,
+  "data_track_size": 651974400,
+  "data_track_md5": "45d4d313a27802bfe2e5868ffbe17f23",
+  "data_track_sha1": "887ff14496262e738a9a109b28a80f72690f2b4d",
+  "data_track_crc32": "1191ac00",
+  "boot_exe": "SLES_033.33",
+  "serial": "SLES-03333",
+  "serial_exe": "SLES_033.33",
+  "volume_id": "SLES-03333",
+  "display_name": "Tomb Raider Chronicles",
+  "load_address": "0x00010000",
+  "entry_pc": "0x000766B4",
+  "text_size": "0x00094000",
+  "stack_base": "0x801FFFF0",
+  "require_cue": true,
+  "required_disc_fp": "ae054a36874fab7c836ac3ac7310df0eed58e7187b335b7c19e5e897e50e459a",
+  "boot_exe_sha256": "f67f74b734026fc3e73a4d1b6c67265643f0565c151b7aebba718c962f1056c4",
+  "seed_count": 1060,
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

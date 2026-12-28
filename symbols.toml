@@ -1,0 +1,8 @@
+# Tomb Raider Chronicles: symbol map (psxrecomp/docs/SYMBOLS.md).
+
+[[func]]
+pc = 0x000766B4
+name = "BootEntry"
+emit = false
+status = "guessed"
+note = "SYSTEM.CNF / EXE entry PC (probe seed)"

@@ -1,0 +1,48 @@
+{
+  "format_version": 1,
+  "game": {
+    "name": "Tomb Raider Chronicles",
+    "id": "SLES-03333",
+    "boot_exe": "SLES_033.33"
+  },
+  "marketing": {
+    "description": "",
+    "publisher": "",
+    "year": "2000",
+    "region": "Europe",
+    "players": 1
+  },
+  "rom_identity": {
+    "cue_name": "Tomb Raider - Sur les Traces de Lara Croft (France).cue",
+    "bin_name": "Tomb Raider - Sur les Traces de Lara Croft (France).bin",
+    "track_counts": [
+      1
+    ],
+    "require_cue": true,
+    "data_track": {
+      "size": 651974400,
+      "md5": "45d4d313a27802bfe2e5868ffbe17f23",
+      "sha1": "887ff14496262e738a9a109b28a80f72690f2b4d",
+      "crc32": "1191ac00"
+    },
+    "disc_fp": "ae054a36874fab7c836ac3ac7310df0eed58e7187b335b7c19e5e897e50e459a"
+  },
+  "exe": {
+    "load_address": "0x00010000",
+    "entry_pc": "0x000766B4",
+    "text_size": "0x00094000",
+    "stack_base": "0x801FFFF0"
+  },
+  "seeds": {
+    "count": 1060,
+    "source": "boot_exe_jal"
+  },
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}
