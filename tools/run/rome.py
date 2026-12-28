@@ -58,37 +58,39 @@ def title():
         elif n > 3: press('START', hold=6, after=0)
         frames(150)
     fail('the title was never seen')
-mode = sys.argv[1]
-if mode == 'save' and saved(): fail('the test card already holds a save: set saves-test aside first')
-if mode == 'load' and not saved(): fail('no save on the test card: run angkor.py save first')
-call('turbo', enabled=0); frames(200); title(); call('turbo', enabled=1)
-if mode == 'save':
-    press('CROSS', hold=8, after=30)
-    for _ in range(8): frames(500); press('CROSS', hold=8, after=0)          # skips the film and the opening scenes; in the level it does nothing
-    frames(900); call('turbo', enabled=0); frames(120); shot('level'); vram(); dump('start'); sound('level'); speed()
-    press('UP', hold=100, after=400); shot('walked'); dump('walked')
-    if pixels(glob.glob(f'{OUT}/*-level.png')[-1]) == pixels(glob.glob(f'{OUT}/*-walked.png')[-1]): fail('Lara did not move: not in the level')
-    press('SELECT', hold=8, after=150); press('LEFT', hold=8, after=120); shot('inv-save')
-    press('CROSS', hold=8, after=240); shot('card-1')
-    for i in range(2, 7):
-        if saved(): break
-        press('CROSS', hold=8, after=420); shot(f'card-{i}')
-    frames(600); shot('after-save')
-    if not saved(): fail('nothing was saved on the card')
-    say('saved: BESLES-03333 is on the card')
-else:
-    call('turbo', enabled=0); press('DOWN', hold=8, after=90); shot('title-down')
-    press('CROSS', hold=8, after=300); shot('load-1')
-    for i in range(2, 5): press('CROSS', hold=8, after=420); shot(f'load-{i}')
-    frames(1200); shot('loaded'); dump('loaded'); speed()
-    a, b, c = (open(f'{W}/logs/ram-{n}.bin', 'rb').read() for n in ('start', 'walked', 'loaded')); hits = []
-    for o in range(0, len(a) - 12, 4):
-        p, q, r = (struct.unpack_from('<iii', d, o) for d in (a, b, c))
-        if all(512 < v < 200000 for v in (q[0], q[2])) and -40000 < q[1] < 40000 and abs(p[0] - q[0]) + abs(p[2] - q[2]) > 200 and abs(p[0] - q[0]) < 8192 and abs(p[2] - q[2]) < 8192 \
-           and abs(r[0] - q[0]) < 64 and abs(r[2] - q[2]) < 64 and abs(r[1] - q[1]) < 64: hits.append((hex(0x80000000 + o), p, q, r))
-    say(len(hits), 'places hold the walked position again after the load:', hits[:6])
-    if not hits: fail('no position of the walk came back with the load')
-    sound('loaded')
-interpreted(); shot('end')
-if call('dispatch_stats')['miss_total']: fail('code was called that nobody translated')
-print('ROUTE OK')
+def main():
+    mode = sys.argv[1]
+    if mode == 'save' and saved(): fail('the test card already holds a save: set saves-test aside first')
+    if mode == 'load' and not saved(): fail('no save on the test card: run angkor.py save first')
+    call('turbo', enabled=0); frames(200); title(); call('turbo', enabled=1)
+    if mode == 'save':
+        press('CROSS', hold=8, after=30)
+        for _ in range(8): frames(500); press('CROSS', hold=8, after=0)          # skips the film and the opening scenes; in the level it does nothing
+        frames(900); call('turbo', enabled=0); frames(120); shot('level'); vram(); dump('start'); sound('level'); speed()
+        press('UP', hold=100, after=400); shot('walked'); dump('walked')
+        if pixels(glob.glob(f'{OUT}/*-level.png')[-1]) == pixels(glob.glob(f'{OUT}/*-walked.png')[-1]): fail('Lara did not move: not in the level')
+        press('SELECT', hold=8, after=150); press('LEFT', hold=8, after=120); shot('inv-save')
+        press('CROSS', hold=8, after=240); shot('card-1')
+        for i in range(2, 7):
+            if saved(): break
+            press('CROSS', hold=8, after=420); shot(f'card-{i}')
+        frames(600); shot('after-save')
+        if not saved(): fail('nothing was saved on the card')
+        say('saved: BESLES-03333 is on the card')
+    else:
+        call('turbo', enabled=0); press('DOWN', hold=8, after=90); shot('title-down')
+        press('CROSS', hold=8, after=300); shot('load-1')
+        for i in range(2, 5): press('CROSS', hold=8, after=420); shot(f'load-{i}')
+        frames(1200); shot('loaded'); dump('loaded'); speed()
+        a, b, c = (open(f'{W}/logs/ram-{n}.bin', 'rb').read() for n in ('start', 'walked', 'loaded')); hits = []
+        for o in range(0, len(a) - 12, 4):
+            p, q, r = (struct.unpack_from('<iii', d, o) for d in (a, b, c))
+            if all(512 < v < 200000 for v in (q[0], q[2])) and -40000 < q[1] < 40000 and abs(p[0] - q[0]) + abs(p[2] - q[2]) > 200 and abs(p[0] - q[0]) < 8192 and abs(p[2] - q[2]) < 8192 \
+               and abs(r[0] - q[0]) < 64 and abs(r[2] - q[2]) < 64 and abs(r[1] - q[1]) < 64: hits.append((hex(0x80000000 + o), p, q, r))
+        say(len(hits), 'places hold the walked position again after the load:', hits[:6])
+        if not hits: fail('no position of the walk came back with the load')
+        sound('loaded')
+    interpreted(); shot('end')
+    if call('dispatch_stats')['miss_total']: fail('code was called that nobody translated')
+    print('ROUTE OK')
+if __name__ == '__main__': main()
