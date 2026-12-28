@@ -20,8 +20,9 @@ def vram():
 SAVES = os.environ.get('SAVES') or f'{W}/saves-test'       # the folder of the memory cards (player.sh: the kit's)
 def saved(): return any(b'BESLES-03333' in open(f, 'rb').read() for f in glob.glob(f'{SAVES}/**/card*.mc?', recursive=True))
 def sound(label, n=1800):
-    a = call('audio_stats'); frames(n); b = call('audio_stats')
-    say(label, {y['name']: y['audible'] - x['audible'] for x, y in zip(a['taps'], b['taps'])}, 'underruns', b.get('out', {}).get('underruns'))
+    a = call('audio_stats'); t = time.time(); frames(n); b = call('audio_stats'); t = time.time() - t
+    taken = sum((y['frames'] - x['frames']) / y['rate'] for x, y in zip(a['taps'], b['taps']) if y['name'] == 'host' and y['rate'])
+    say(label, {y['name']: y['audible'] - x['audible'] for x, y in zip(a['taps'], b['taps'])}, f'sound device took {taken:.1f} s in {t:.1f} s', 'underruns', b.get('out', {}).get('underruns'))
 def speed(n=500):
     a, t = frame(), time.time(); time.sleep(n / 50); say(f'{(frame() - a) / (time.time() - t):.1f} VBlanks a second (PAL: 50)')
 def interpreted(): d = call('dirty_ram_stats'); say('interpreted:', d['insns_run'], 'instructions; unknown dispatches:', call('dispatch_stats')['miss_total'])

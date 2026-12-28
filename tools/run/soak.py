@@ -26,6 +26,7 @@ while time.time() - t0 < MIN * 60:
         worst = min(worst, speed)
         say(f'minute {minute}: {speed:.2f} VBlanks a second, underruns +{u - u1}, sound taken {(s - s0) / (t - t0):.3f} of the time, audible {a - a0} (CD {c - c0}), unknown {miss}')
         shot(f'soak-{minute:02d}')
+        if (s - s0) / (t - t0) < 0.9 and os.environ.get('GAME_AUDIO', 'dummy') != 'dummy': fail(f'minute {minute}: the sound device takes nothing (C46)')
         if speed < 49 or u != u1 or miss: fail(f'minute {minute}: speed {speed:.2f}, underruns +{u - u1}, unknown {miss}')
         f1, t1, u1 = frame(), time.time(), u
 u, s, a, c = sound()
