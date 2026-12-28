@@ -7,6 +7,50 @@
   Built from <i>your own</i> disc, at the speed of the console, with no BIOS to find.
 </p>
 
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/TombRaider5Recomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/TombRaider5Recomp?label=version&color=c2503c" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/TombRaider5Recomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/TombRaider5Recomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="Lara Croft runs through the streets of Rome at night, then draws her pistols on the guard dogs" width="880">
+</p>
+
+<p align="center"><sub>Recorded from this port, played by a script, at four times the resolution of the console, 25 of its 50 pictures a second.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/speed.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **High resolution** | **Original speed** | **Sound from your disc** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-chronicles/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-chronicles/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-chronicles/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-chronicles/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-chronicles/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-chronicles/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-chronicles/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-chronicles/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-chronicles/">日本語</a>
+</p>
+
 > [!IMPORTANT]
 > **You need your own copy of the game.** This project contains no game code or data
 > from the disc. The game is built on your computer from your disc image.
@@ -17,15 +61,23 @@
 
 | Area | State |
 |---|---|
-| **Levels** | The first level, the streets of Rome, starts and is walked; the 30-minute test stayed in its first street. The level was not finished, and the other levels are not tested yet |
-| **Speed** | Full speed of the French console through 30 minutes on an Apple Silicon Mac mini (49.7 of 50 steps a second in the slowest minute) |
-| **Sound** | Music and effects of the disc, with no gap in those 30 minutes |
-| **Memory card** | A game saved in the first level, then loaded after a restart |
-| **BIOS** | None to find: the free OpenBIOS is built in |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | The first level, the streets of Rome, starts and is walked; the 30-minute test stayed in its first street. The level was not finished, and the other levels are not tested yet |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | Full speed of the French console through 30 minutes on an Apple Silicon Mac mini, at the kit's four times the console's resolution (49.7 of 50 steps a second in the slowest minute) |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | Music and effects of the disc, with no gap in those 30 minutes. The music of the first level, recorded while playing, is the disc's, at the same level |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | A game saved in the first level, then loaded after a restart |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS is built in |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
 tested. Tell us how far you get: [open an issue](https://github.com/BenGlut/TombRaider5Recomp/issues) with your system and the place
 in the game.
+
+## Screenshots
+
+| <img src="docs/screenshots/title.jpg" alt="The title menu in French: new game, load"> | <img src="docs/screenshots/arch.jpg" alt="Lara jumps under an arch in the streets of Rome"> | <img src="docs/screenshots/street.jpg" alt="A night street with a fountain"> |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/dogs.jpg" alt="Lara draws her pistols on a guard dog"> | <img src="docs/screenshots/inventory.jpg" alt="The inventory, on the save item"> | <img src="docs/screenshots/load.jpg" alt="The saved game in the streets of Rome, ready to load"> |
+
+Taken from this port, played by a script. The pictures in the level are at four times the resolution of the console, the menus at the console's.
 
 ## Play in four steps
 

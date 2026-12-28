@@ -57,6 +57,16 @@
 - 30.3 minutes in the first street of Rome after loading the save: the slowest minute 49.74 VBlanks a second, 0 sound underruns, the real sound
   device took 1.000 of the time (volume 0), unknown dispatches 0, at most 250 MB of memory, 84.6 million instructions interpreted.
 - The script's moves keep Lara near the start of that street: it says nothing about the rest of the level.
+- It ran at 4x internal resolution, the kit's default (`internal resolution 4x` in the player's log).
+
+## Film and music (2026-12-28, BB8, `tools/run/film.sh`, then `tools/run/music.py`)
+
+- 30 s from a new game, 1500 pictures at 4x (2048x1024, shown 4:3), one for each VBlank; 49.72 VBlanks a second at 4x before the take,
+  unknown dispatches 0. The film itself is not in the repository (`remote/logs/film`, `work/film`). The first picture after a save state is
+  loaded is half black at 4x: the film starts at the second.
+- Music: `music.wav` (what the XA decoder feeds the sound chip) against every XA channel of the disc. Ambience of the streets: XA17 stream 0;
+  the music of the guard dogs: XA2 stream 0. 5 pieces of 4 s out of 7, and the loud passage alone (13.5 to 18.1 s), are the disc's samples:
+  correlation 0.999 to 1.000, gain -0.2 to 0.0 dB. The 2 other pieces straddle a change of track.
 
 ## Commands
 
