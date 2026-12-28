@@ -44,6 +44,14 @@
 - Unknown dispatches 0; 9.2 and 6.0 million instructions interpreted (the compiled modules were kept from the run before).
 - The title: the logo fills the copyright screen first, which takes no press; a demo starts when the title is left alone.
 
+## macOS kit, as a new player (2026-12-28, SKYNET, kit from 571a550, `tools/run/player.sh`): passed
+
+- Unzipped into an empty folder, Check tools and Generate & rebuild clicked: built, and the game's window opened by itself in 123 s (187 s on
+  BB8). Player build: recorders off. The kit brings its own compiler and Python for the level modules.
+- PLAY in the launcher, New Game into Rome, save (`BESLES-03333`), a new start, load: Lara back at the walked position. 49.8 VBlanks a second,
+  0 underruns, unknown dispatches 0, at most 253 MB of memory.
+- With the volume at 0 the `host` tap counts no audible sample: rule C46 is met with the seconds the device took, which the tools now print.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4480. The disc is read from `ISO/`, which git ignores.
