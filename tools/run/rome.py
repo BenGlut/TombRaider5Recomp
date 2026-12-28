@@ -18,7 +18,8 @@ def vram():
                 image[((y + row) * 1024 + x) * 2:((y + row) * 1024 + x + 128) * 2] = line
     open(f'{W}/logs/vram.bin', 'wb').write(image)
 CARDS = os.environ.get('CARD_DIR', f'{W}/saves-test')                       # a kit keeps its cards in its own folder (tools/run/kit.sh)
-def saved(): return any(b'BESLES-03333' in open(f, 'rb').read() for f in glob.glob(f'{CARDS}/**/card*.mcd', recursive=True))
+SAVES = os.environ.get('SAVES') or f'{W}/saves-test'       # the folder of the memory cards (player.sh: the kit's)
+def saved(): return any(b'BESLES-03333' in open(f, 'rb').read() for f in glob.glob(f'{SAVES}/card*.mc?'))
 def sound(label, n=1800):
     a = call('audio_stats'); frames(n); b = call('audio_stats')
     say(label, {y['name']: y['audible'] - x['audible'] for x, y in zip(a['taps'], b['taps'])}, 'underruns', b.get('out', {}).get('underruns'))
