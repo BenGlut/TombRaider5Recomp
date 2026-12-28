@@ -6,7 +6,7 @@ year = 2000
 serial = "SLES-03333"
 region = "Europe (PAL)"
 languages = ["fr"]
-summary = "Tomb Raider Chronicles, from your own disc."
+summary = "The last Tomb Raider of the PlayStation as a native program, built on your computer from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -36,9 +36,25 @@ macos = "not tested"
 windows = "not tested"
 linux = "not tested"
 
+[[adds]]
+id = "computer"
+text = "A program of its own, not an emulator, built on your computer from your disc"
+
+[[adds]]
+id = "disc"
+text = "The free OpenBIOS is in the kit: no BIOS file to look for"
+
+[[controls]]
+pad = "D-pad"
+action = "Move; move in the menus"
+
 [[status]]
 area = "The whole game"
 state = "Not tested yet"
 
+[[status]]
+area = "A real controller"
+state = "Not tested yet"
+
 [[known_issues]]
-text = "Not built or played yet."
+text = "Not played yet."

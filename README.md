@@ -1,21 +1,185 @@
-# Tomb Raider Chronicles Recompiled
+<p align="center"><img src="docs/logo.svg" width="480" alt="Tomb Raider Chronicles Recompiled"></p>
 
-Tomb Raider Chronicles for the PlayStation (Europe (PAL), disc SLES-03333), translated to native code for macOS, Windows and Linux with
-[psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp).
+<h1 align="center">Tomb Raider Chronicles Recompiled</h1>
 
-**Early work: there is nothing to download, and the game was not started yet.** [NOTES.md](NOTES.md) says what is known.
+<p align="center">
+  <b>The last Tomb Raider of the PlayStation, running as a native program on your computer.</b><br>
+  Built from <i>your own</i> disc, at the speed of the console, with no BIOS to find.
+</p>
 
-You need your own copy of the game. No code, picture or sound from the disc is stored here: the game is built on your computer from your
-own disc image, a `.cue` file with its `.bin` file.
+> [!IMPORTANT]
+> **You need your own copy of the game.** This project contains no game code or data
+> from the disc. The game is built on your computer from your disc image.
 
-## Build from source (not tested yet)
+**Languages in the game:** 🇫🇷 French (the disc is the French one, *Sur les traces de Lara Croft*)
+
+## What works
+
+| Area | State |
+|---|---|
+| **Levels** | TO CHECK |
+| **Speed** | TO CHECK |
+| **Sound** | TO CHECK |
+| **Memory card** | TO CHECK |
+| **BIOS** | None to find: the free OpenBIOS is built in (TO CHECK) |
+
+This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
+tested. Tell us how far you get: [open an issue](https://github.com/BenGlut/TombRaider5Recomp/issues) with your system and the place
+in the game.
+
+## Play in four steps
+
+### 1. Download the game for your system
+
+| <img src="https://img.shields.io/badge/-macOS-000000?style=flat-square&logo=apple&logoColor=white" alt="macOS"> | <img src="https://img.shields.io/badge/-Windows-0078D6?style=flat-square&logo=windows&logoColor=white" alt="Windows"> | <img src="https://img.shields.io/badge/-Linux-FCC624?style=flat-square&logo=linux&logoColor=black" alt="Linux"> |
+|:---:|:---:|:---:|
+| Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
+| `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
+| TO CHECK | Built automatically, not yet played | TO CHECK |
+
+All three are on the **[latest release page](https://github.com/BenGlut/TombRaider5Recomp/releases/latest)**. Unzip yours into a folder
+of its own, for example `Documents/TombRaiderChronicles`.
+
+### 2. Have your disc image ready
+
+You need the **European French disc, SLES-03333**, as a `.cue` file with its `.bin` file. To make an image from your own disc, use
+[redumper](https://github.com/superg/redumper) with a CD drive.
+
+### 3. Install the build tools (once)
+
+The game is compiled on your computer, so it needs a C compiler and a few tools.
+
+| System | What to do |
+|---|---|
+| **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
+| **Windows** | Nothing: the kit fetches its own tools. |
+| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
 
 ```bash
-git clone --recursive <this repository>
+xcode-select --install
+```
+
+```bash
+brew install cmake ninja python
+```
+
+### 4. Start the game and let it build itself
+
+1. In the folder you unzipped, open **`Tomb_Raider_Chronicles`** (`Tomb_Raider_Chronicles.exe` on Windows).
+2. If the window asks for the build tools first, click **Check tools**.
+3. Click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
+4. Click **Generate & rebuild…** and wait: TO CHECK.
+5. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
+
+Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed
+settings in the setup window. The game asks for two free blocks on the card. Keep a copy of your saves before you change version.
+
+> [!TIP]
+> **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once
+> on the folder you unzipped (adjust the path), then open the game again:
+> ```bash
+> xattr -dr com.apple.quarantine ~/Documents/TombRaiderChronicles
+> ```
+
+## Controls
+
+The buttons of the original pad, on the keyboard:
+
+| Pad | Key |
+|:---:|:---:|
+| D-pad | Arrow keys |
+| Cross, Circle | `X`, `S` |
+| Square, Triangle | `Z`, `A` |
+| L1, R1 | `Q`, `W` |
+| L2, R2 | `E`, `R` |
+| Start, Select | `Enter`, right `Shift` |
+
+What each button does is set in the game's own options. Every key can be changed in the launcher's **Controller** page.
+
+## Troubleshooting
+
+<details>
+<summary><b>The build does not accept my disc</b></summary>
+
+Only the French disc, SLES-03333, is supported. Choose the `.cue` file, not the `.bin`, and keep both in the same folder.
+</details>
+
+<details>
+<summary><b>"No module named 'tomllib'", or the setup stops at once</b></summary>
+
+Python is too old: it must be 3.11 or newer, and the one that comes with macOS is not. Install a newer one with
+`brew install python`, then open the game from a new Terminal window. `python3 --version` shows which one is used.
+</details>
+
+<details>
+<summary><b>"Native build tools are missing" although they are installed</b></summary>
+
+The game does not see them from where it was opened. Open a Terminal window, drag **`Tomb_Raider_Chronicles`** into it and press
+Enter.
+</details>
+
+<details>
+<summary><b>Still stuck?</b></summary>
+
+[Open an issue](https://github.com/BenGlut/TombRaider5Recomp/issues) with your system, the step where it stops and the last lines
+shown in the terminal.
+</details>
+
+## Build from source
+
+The kit is the simple way to play. To work on the project, with the tools of step 3:
+
+```bash
+git clone --recursive https://github.com/BenGlut/TombRaider5Recomp
+```
+
+```bash
+cd TombRaider5Recomp
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py generate --config game.toml --project-root . --disc "path/to/your disc.cue"
+```
+
+```bash
 python3 psxrecomp/psxrecomp_cli.py rebuild --config game.toml --project-root . --build-dir build-release --exe-basename Tomb_Raider_Chronicles
 ```
 
-It needs a C and C++ compiler, CMake, Ninja and Python 3.11 or newer.
+## Framework
 
-Unofficial fan project. Tomb Raider Chronicles belongs to its owners. Licence: [LICENSE](LICENSE).
+The game's MIPS code is translated to C by [psxrecomp](https://github.com/RetroPortingToolKit/psxrecomp), then compiled for your
+computer. The launcher is [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui). [NOTES.md](NOTES.md) says what is known about
+the disc, its code and its sound.
+
+## Another port of the same game
+
+[tomb-raider-chronicles-recomp](https://github.com/alexbeavs-ps1-ports/tomb-raider-chronicles-recomp) by Alexbeav was there first, and
+is made with psxrecomp too. Nothing was copied from it. The difference today: that one is for the American disc and asks for a BIOS file
+of the console; this one is for the French disc and starts with the free OpenBIOS.
+
+## Credits
+
+- **[psxrecomp and recomp-ui](https://github.com/RetroPortingToolKit)**: the recompiler, the runtime and the launcher.
+- **[OpenBIOS](https://github.com/grumpycoders/pcsx-redux/tree/main/src/mips/openbios)** of the PCSX-Redux project (MIT): the free PlayStation BIOS.
+- **[TOMB5](https://github.com/TOMB5/TOMB5)** (MIT): the community's decompilation of this game. None of its code is in this project.
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE) for this project's own work. The submodules keep their own licenses.
+
+## Legal
+
+This is an unofficial fan project, not affiliated with or endorsed by the owners of Tomb Raider. Names belong to their owners.
+No game data is distributed here: use a disc you own, and keep the built game for yourself.
+
+<!-- retcomm-readme-raid -->
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
+<!-- /retcomm-readme-raid -->
