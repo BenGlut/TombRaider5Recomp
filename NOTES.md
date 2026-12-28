@@ -26,6 +26,15 @@
 
 - No CD audio track. XA1.XA to XA17.XA: 8 channels each, 37.8 kHz stereo.
 
+## First run (2026-12-28, BB8, engine 042dc5e4, `tools/run/first_run.py 240 60`)
+
+- Generated and built at the first try, no special setting. Films, title, New Game (CROSS), opening scene, the first level (Rome) with Lara
+  standing; START opens the pause menu. OpenBIOS. 50.7 VBlanks a second (PAL, hidden window: not a published speed figure).
+- Unknown dispatches 0. 215 million instructions interpreted in 240 s: the level modules (0x001BC640, 0x001DAE00 to 0x001DE000) until the
+  runtime compiler has made them (739 entries, about 30 s of the level); 53 units made.
+- One region fails to compile every time: 0x0007F000 (part of the program's own code, functions 0x7FD48 to 0x7FF88, "1 unsupported"). It
+  stays interpreted (4.7 million instructions of the 215) and the log then says, wrongly, that nothing is compiled. To be studied.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4480. The disc is read from `ISO/`, which git ignores.
