@@ -37,7 +37,7 @@ setup)
   sleep 10
   grep -q "game config .*build-release" "$L/setup.log" || { echo "FAILED: the game's window did not open"; tail -8 "$L/setup.log" | cut -c1-300; exit 1; }
   echo "built, and the game's window opened by itself: $(( $(date +%s) - T )) s"; head -1 "$L/setup.log"; ls -la build-release/$EXE; du -sh .
-  pkill -f "$K/build-release/"; exit 0 ;;
+  for p in $(lsof -t "$K/build-release/$EXE"); do kill "$p"; done; exit 0 ;;   # the game this test opened, by its process id
 play)
   K="$(cd "$K" && pwd)"; listening && { echo "port 4480 is in use"; exit 1; }
   M="$K/build-release/mods"
