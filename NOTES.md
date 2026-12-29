@@ -142,3 +142,8 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
   Seen by the film script: 0 HD draws over 30 s after a load, with HD on since power on.
 - 0.2.1: engine kit-common-next-3 (a5f6143a), which keeps the uploads beside a state (897af1a9, sidecar written by the new build). A state saved
   by 0.2.0 has no sidecar: the disc's textures until the next load. `tools/run/hd.py` now saves a state and loads it twice, and fails with no HD draw.
+- Black dots around lights (seen first on Tomb Raider IV): the common tool gave alpha 255 to dots covering a hole in all-see-through pictures. Pass 1
+  made twice on the disc, with and without the line: 697 of 16882 pictures differ, the white discs and rings of the light effects among them, with a
+  rim of black dots without the line. Line taken, pack version 2.
+- Trial with the new engine (bb8, HD on, 4x, `tools/run/hd.sh play`): HD draws applied 90.4 % at the start of the street, 85.6 % after a saved state is
+  loaded and 85.6 % after its second load; 49.8 VBlanks a second; unknown 0; 2 sound underruns over the whole route (silent device).

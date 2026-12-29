@@ -5,6 +5,8 @@ Tomb Raider Chronicles (Europe, French, SLES-03333) as a native program, built o
 - **With HD textures on, loading a save state showed the disc's textures** until the game loaded its next level (0.2.0). Save states made
   with 0.2.1 bring the HD textures back at once. A save state made with 0.2.0 does not hold what is needed: after loading it you still see the
   disc's textures until the next level or a memory card load; then save the state again.
+- HD textures: **no more black dots around the lights**. The HD pictures are made again, once, at the first Play after the update (a few
+  minutes).
 - The console's dithering (its grid of dots) is now off by default: **Display > Dithering** in the game's menu brings it back.
 - **Updating**: unzip this kit over your folder, open the game and click **Generate & rebuild**. Saves, settings and mods stay.
 

@@ -647,6 +647,7 @@ def texture_1(job):
     for name, pal, semi in names:
         look = pal or a.pal; full = filled([look[i] for i in a.px], w, h); tab = {v: look[v] if v < 256 else full[v - 256] for v in used}; alpha = draw({v: 143 if semi and c & 0x8000 else 255 for v, c in tab.items()})
         if line: alpha = bytes([0 if not m else 127 if semi and m == 2 else v for m, v in zip(line, alpha)])
+        if semi and all(look[i] & 0x8000 for i in set(a.px) if look[i]): alpha = alpha.replace(b'\xff', b'\x8f')   # no opaque dot in the original, so none here: the colour that fills a hole has no bit 15 (the lights had a rim of black dots, as in Tomb Raider 4)
         rgba = bytearray(len(big) * 4); rgba[3::4] = alpha; rgb = {v: c16(c or 0x8000) for v, c in tab.items()}
         for k in range(3): rgba[k::4] = draw({v: c[k] for v, c in rgb.items()})
         write_texture(os.path.join(out, name), a, rgba); alphas.append(zlib.compress(alpha, 1))

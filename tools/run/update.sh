@@ -13,12 +13,12 @@ R=""; stop() { [ -n "$K" ] && for p in $(lsof -t "$K/build-release/$EXE" 2>/dev/
 trap stop EXIT
 open_game() {                       # open_game <name>: the root program of the folder, PLAY in its launcher
   listening && { echo "port 4480 is in use"; exit 1; }
-  ( cd "$K" && PSX_VSYNC=0 PSX_HIDDEN_WINDOW=1 PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:90;shot:$L/$1.png;click:969,820;wait:54000" \
+  ( cd "$K" && PSX_INTERNAL_RESOLUTION=4x PSX_VSYNC=0 PSX_HIDDEN_WINDOW=1 PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:90;shot:$L/$1.png;click:969,820;wait:54000" \
       SDL_AUDIO_DRIVER="${AUDIO:-dummy}" SDL_AUDIODRIVER="${AUDIO:-dummy}" exec ./$EXE --debug-port 4480 --disc "$CUE" ) > "$L/$1.log" 2>&1 & R=$!
-  for _ in $(seq 600); do listening && return 0; kill -0 $R 2>/dev/null || break; sleep 0.5; done
+  for _ in $(seq 2400); do listening && return 0; kill -0 $R 2>/dev/null || break; sleep 0.5; done
   echo "FAILED: $1: the game did not start"; grep -v audiodiag "$L/$1.log" | tail -8 | cut -c1-250; exit 1
 }
-route() { local name="$1"; shift; SAVES="$K" "$PY" "$@" > "$L/route-$name.log" 2>&1; local c=$?; grep -E "VBlanks|FAILED|OK|saved|state|places|underruns|unknown|soak:" "$L/route-$name.log" | grep -v look | cut -c1-200 | tail -9; [ $c = 0 ] || exit $c; }
+route() { local name="$1"; shift; SAVES="$K" "$PY" "$@" > "$L/route-$name.log" 2>&1; local c=$?; grep -E "VBlanks|FAILED|OK|saved|state|places|underruns|unknown|soak:|HD |dithering" "$L/route-$name.log" | grep -v look | cut -c1-200 | tail -16; [ $c = 0 ] || exit $c; }
 volume() {                          # volume <n> <settings.toml>
   "$PY" - "$2" "$1" <<'P'
 import os, re, sys
@@ -33,6 +33,7 @@ exe() { shasum -a 256 "$K/build-release/$EXE" | cut -c1-16; }
 echo "== 1. the public version, set up from nothing"
 tools/run/player.sh "$OLD" "$K" setup || exit 1
 K="$(cd "$K" && pwd)"
+printf 'format_version = 2\n\n[[package]]\nid = "tr5.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr5.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$K/build-release/mods/state.toml"    # HD on, as the launcher's Mods page writes it
 open_game old; route save tools/run/rome.py save; route state-before tools/run/update.py before; stop
 volume 80 "$K/build-release/settings.toml"
 OLDEXE=$(exe); echo "version $(cat "$K/build-release/psx_game_version.txt"), program $OLDEXE, volume 80 set"
@@ -51,7 +52,7 @@ NOWEXE=$(exe); echo "rebuilt in $(( $(date +%s) - T )) s: version $(cat "$K/buil
 echo "== 3. PLAY: the save state, the card, the volume, five minutes"
 [ "$(md5 -q "$K/$CARD")" = "$SUM" ] && echo "card unchanged by the update" || { echo "FAILED: the card changed"; exit 1; }
 open_game state; route state-after tools/run/update.py after; stop
-open_game card; route load tools/run/rome.py load; stop
+open_game card; route load tools/run/rome.py load; route state-new tools/run/update.py new; stop
 grep -m1 '^volume' "$K/build-release/settings.toml"; grep -q '^volume = 80' "$K/build-release/settings.toml" || { echo "FAILED: the volume was lost"; exit 1; }
 volume 0 "$K/build-release/settings.toml"
 AUDIO=coreaudio open_game soak; GAME_AUDIO=coreaudio SOAK_MIN=5 route soak tools/run/soak.py; stop
