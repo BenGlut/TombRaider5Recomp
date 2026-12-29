@@ -41,7 +41,7 @@ OLDEXE=$(exe); echo "version $(cat "$K/build-release/psx_game_version.txt"), pro
 echo "== 2. the new kit unzipped over it, Generate & rebuild"
 unzip -oq "$NEW" -d "$K" || exit 1; echo "VERSION $(cat "$K/VERSION")"; T=$(date +%s)
 ( cd "$K" && PSX_VSYNC=0 SDL_AUDIO_DRIVER=dummy SDL_AUDIODRIVER=dummy LNG_TEST_HIDDEN=1 PSX_HIDDEN_WINDOW=1 \
-    LNG_SCRIPT="wait:120;shot:$L/over-1.png;click:366,786;wait:600;shot:$L/over-2.png;wait:54000" exec ./$EXE --disc "$CUE" ) > "$L/over.log" 2>&1 & R=$!
+    LNG_SCRIPT="wait:120;shot:$L/over-1.png;click:373,763;wait:600;shot:$L/over-2.png;wait:54000" exec ./$EXE --disc "$CUE" ) > "$L/over.log" 2>&1 & R=$!
 for i in $(seq 480); do sleep 5; grep -q "game config .*build-release" "$L/over.log" && break; kill -0 $R 2>/dev/null || break; done
 grep -q "game config .*build-release" "$L/over.log" || { echo "FAILED: the updated game did not open (see $L/over-*.png)"; grep -v audiodiag "$L/over.log" | tail -8 | cut -c1-250; exit 1; }
 grep -m1 "codegen_setup:" "$L/over.log" | cut -c1-200; sleep 10; stop

@@ -115,3 +115,10 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
   decoded on demand.
 - Not in the pack: 65 full-screen 16-bit pictures (GAMEWAD 41..48 legal screens, one loading picture per level file, 42 gallery pictures in
   30..32). Whether the engine draws them from textures was not looked into; if it does not, a texture pack cannot cover them.
+
+## Update from the public 0.1.0, by the player's path (2026-12-29, BB8)
+- `tools/run/update.sh <public zip> <new zip> remote/update`, kit of d40f27b: 0.1.0 set up from nothing (124 s), a card save and a save state made
+  there; the new kit unzipped over it, the launcher says the folder holds 0.1.0, Generate & rebuild: 165 s, a new program. Card unchanged, the state
+  brought its position back (46 places in memory), the card save loads (41 places), volume 80 kept.
+- Then five minutes of Rome with the real sound device, HD off: worst minute 49.73 VBlanks a second, 0 underruns, sound taken 1.000.
+- The script's click on "Generate & rebuild" is 373,763 when the launcher shows the update notice (766 without it).

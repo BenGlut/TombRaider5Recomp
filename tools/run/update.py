@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """update.py before|after: the save state across an update (tools/run/update.sh). Connects to the running game.
-  before: (in the level) save a state in slot 1, then walk; keeps the RAM at both places in logs/upd-*.bin.
+  before: (after rome.py save, the inventory still open) close it, save a state in slot 1, then walk; keeps the RAM at both places in logs/upd-*.bin.
   after:  (from the title) load the state of slot 1: Lara must stand where she stood when it was saved.
 The logs/ dumps are game data: never committed."""
 import os, struct, sys
@@ -18,7 +18,8 @@ def state(op):
 
 call('turbo', enabled=0)
 if sys.argv[1] == 'before':
-    frames(300); state('save'); dump('saved'); shot('state-saved')
+    press('TRIANGLE', hold=8, after=300)                                     # the card save leaves the inventory open
+    state('save'); dump('saved'); shot('state-saved')
     press('UP', hold=100, after=400); dump('walked'); shot('state-walked-away')
 else:
     frames(200); rome.title(); state('load'); frames(300); c = dump('loaded'); shot('state-loaded')
