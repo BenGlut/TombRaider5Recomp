@@ -11,9 +11,9 @@ CUE="$(ls "$W"/ISO/*.cue | head -1)"; EXE=Tomb_Raider_Chronicles; L="$W/logs/upd
 listening() { lsof -nP -iTCP:4480 -sTCP:LISTEN >/dev/null 2>&1; }
 R=""; stop() { [ -n "$K" ] && for p in $(lsof -t "$K/build-release/$EXE" 2>/dev/null); do kill "$p"; done; [ -n "$R" ] && { kill $R 2>/dev/null; wait $R 2>/dev/null; }; R=""; local n=0; while listening && [ $n -lt 60 ]; do sleep 1; n=$((n + 1)); done; }
 trap stop EXIT
-open_game() {                       # open_game <name>: the root program of the folder, PLAY in its launcher. PLAY is pressed again every 15 s:
+open_game() {                       # open_game <name>: the root program of the folder, PLAY in its launcher. PLAY is pressed again every 30 s (a launcher script holds 64 steps):
   local S="wait:90;shot:$L/$1.png" i  # with HD on and no pack yet, the launcher first prepares the pack and only then takes PLAY
-  for i in $(seq 40); do S="$S;click:969,820;wait:900"; done; S="$S;shot:$L/$1-late.png;wait:54000"
+  for i in $(seq 28); do S="$S;click:969,820;wait:1800"; done; S="$S;shot:$L/$1-late.png;wait:54000"
   listening && { echo "port 4480 is in use"; exit 1; }
   ( cd "$K" && PSX_INTERNAL_RESOLUTION=4x PSX_VSYNC=0 PSX_HIDDEN_WINDOW=1 PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S" \
       SDL_AUDIO_DRIVER="${AUDIO:-dummy}" SDL_AUDIODRIVER="${AUDIO:-dummy}" exec ./$EXE --debug-port 4480 --disc "$CUE" ) > "$L/$1.log" 2>&1 & R=$!
