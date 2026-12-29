@@ -99,3 +99,7 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
   only the block's place differs, found by the empty palette columns at its end (tools/assets/tr5_textures.py). Level file 3 (Rome): 1239 pictures.
 - Not covered: the loading pictures and the title (16-bit pictures).
 - Proof: `tools/run/hd.sh [level files]` (counts `applied_draws` per scene).
+- Chronicles stores three 16-byte records a texture (near, far, one point of flat colour): the point cut the runs and most textures of the title level
+  were missed until it was counted in the run (2026-12-29). Of the 264 textures the engine dumped on the route to Rome, 247 were then named.
+- Not reachable from the disc: the pause screen's background (a picture of the screen, made while playing). Not found: the French title logo as the
+  game sends it (64x57 words): its top lines are in the title's atlas, its subtitle is in no file as such.
