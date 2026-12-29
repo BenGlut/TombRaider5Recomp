@@ -8,13 +8,13 @@
 </p>
 
 <p align="center">
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-5/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
 </p>
 
 <p align="center">
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-5/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-5/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-5/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
   <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
 </p>
 
@@ -39,16 +39,16 @@
 
 <p align="center">
   The guide in your language:
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-chronicles/">English</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-chronicles/">Français</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-chronicles/">Deutsch</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-chronicles/">Español</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-chronicles/">Italiano</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-chronicles/">Português</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-chronicles/">Polski</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-chronicles/">Русский</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-chronicles/">中文</a> ·
-  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-chronicles/">日本語</a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider-5/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider-5/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider-5/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider-5/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider-5/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider-5/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider-5/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider-5/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider-5/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider-5/">日本語</a>
 </p>
 
 > [!IMPORTANT]
@@ -105,7 +105,7 @@ The game is compiled on your computer, so it needs a C compiler and a few tools.
 |---|---|
 | **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
 | **Windows** | Nothing: the kit fetches its own tools. |
-| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
+| **Linux** | A compiler, CMake, Ninja, Python 3.11 or newer and some libraries: the Ubuntu 24.04 command below installs them. On another system, install the same packages under the names they have there. |
 
 ```bash
 xcode-select --install
@@ -113,6 +113,15 @@ xcode-select --install
 
 ```bash
 brew install cmake ninja python
+```
+
+**Ubuntu 24.04:**
+
+```bash
+sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev \
+  libgl1-mesa-dev libopengl0 libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+  libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev \
+  wayland-protocols libdecor-0-dev libasound2-dev libpulse-dev libudev-dev
 ```
 
 ### 4. Start the game and let it build itself

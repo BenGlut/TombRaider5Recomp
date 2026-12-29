@@ -1,5 +1,5 @@
 schema = 1
-id = "tomb-raider-chronicles"
+id = "tomb-raider-5"
 name = "Tomb Raider Chronicles Recompiled"
 original = "Tomb Raider Chronicles"
 year = 2000
@@ -24,7 +24,7 @@ linux = "Tomb_Raider_Chronicles"
 [tools]
 macos = ["xcode-select --install", "brew install cmake ninja python"]
 windows = []
-linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang", "development files of zlib, OpenGL, X11, Wayland and the sound system (the Ubuntu 24.04 command is in the README)"]
 
 [build]
 time = "about 3 minutes"
