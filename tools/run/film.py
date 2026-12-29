@@ -48,8 +48,8 @@ def to_the_street():
     if not r.get('ok'): fail(f'{r} (PSX_X_DEBUG_PAUSE=1 is missing)')
     m = 0 if MODE != 'original' else 1
     if call('dithering', mode=m).get('mode') != m: fail('the dithering did not change')
-    if frame() > 200: fail(f'paused too late, at picture {frame()}')
-    step(200 - frame()); title(); tap('CROSS', 30)
+    if frame() > 850: fail(f'paused too late, at picture {frame()}')     # with no pack to load the game is at 220 already when the script connects
+    step(900 - frame()); title(); tap('CROSS', 30)
     for _ in range(8): step(500); tap('CROSS', 0)                  # skips the film and the opening scenes; in the level it does nothing
     step(900 + STAND)
     if os.path.exists(f'{OUT}/look.png'): os.remove(f'{OUT}/look.png')
