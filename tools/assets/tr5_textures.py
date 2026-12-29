@@ -89,7 +89,8 @@ def face(d, o):
     clut, = struct.unpack_from('<H', d, o + 2); page, = struct.unpack_from('<H', d, o + 6); kind, = struct.unpack_from('<H', d, o + 14)
     if not known(clut, page) or kind not in (0, 1, 2, 0xffff): return None
     us = d[o], d[o + 4], d[o + 8], d[o + 12]; vs = d[o + 1], d[o + 5], d[o + 9], d[o + 13]
-    if len(set(zip(us[:3], vs[:3]))) < 3: return None
+    # Chronicles stores three records a texture: near, far, and one point of flat colour. The point keeps the run going (pieces() drops it: h = 1)
+    if len(set(zip(us[:3], vs[:3]))) < 3 and len(set(zip(us[:3], vs[:3]))) != 1: return None
     n = 3 if (us[3], vs[3]) == (0, 0) and min(us[:3]) > 1 else 4      # a triangle's fourth pair is empty
     return page, clut, (min(us[:n]), min(vs[:n]), max(us[:n]), max(vs[:n]))
 
