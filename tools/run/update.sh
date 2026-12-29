@@ -11,9 +11,11 @@ CUE="$(ls "$W"/ISO/*.cue | head -1)"; EXE=Tomb_Raider_Chronicles; L="$W/logs/upd
 listening() { lsof -nP -iTCP:4480 -sTCP:LISTEN >/dev/null 2>&1; }
 R=""; stop() { [ -n "$K" ] && for p in $(lsof -t "$K/build-release/$EXE" 2>/dev/null); do kill "$p"; done; [ -n "$R" ] && { kill $R 2>/dev/null; wait $R 2>/dev/null; }; R=""; local n=0; while listening && [ $n -lt 60 ]; do sleep 1; n=$((n + 1)); done; }
 trap stop EXIT
-open_game() {                       # open_game <name>: the root program of the folder, PLAY in its launcher
+open_game() {                       # open_game <name>: the root program of the folder, PLAY in its launcher. PLAY is pressed again every 15 s:
+  local S="wait:90;shot:$L/$1.png" i  # with HD on and no pack yet, the launcher first prepares the pack and only then takes PLAY
+  for i in $(seq 40); do S="$S;click:969,820;wait:900"; done; S="$S;shot:$L/$1-late.png;wait:54000"
   listening && { echo "port 4480 is in use"; exit 1; }
-  ( cd "$K" && PSX_INTERNAL_RESOLUTION=4x PSX_VSYNC=0 PSX_HIDDEN_WINDOW=1 PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:90;shot:$L/$1.png;click:969,820;wait:54000" \
+  ( cd "$K" && PSX_INTERNAL_RESOLUTION=4x PSX_VSYNC=0 PSX_HIDDEN_WINDOW=1 PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="$S" \
       SDL_AUDIO_DRIVER="${AUDIO:-dummy}" SDL_AUDIODRIVER="${AUDIO:-dummy}" exec ./$EXE --debug-port 4480 --disc "$CUE" ) > "$L/$1.log" 2>&1 & R=$!
   for _ in $(seq 2400); do listening && return 0; kill -0 $R 2>/dev/null || break; sleep 0.5; done
   echo "FAILED: $1: the game did not start"; grep -v audiodiag "$L/$1.log" | tail -8 | cut -c1-250; exit 1
@@ -45,7 +47,10 @@ unzip -oq "$NEW" -d "$K" || exit 1; echo "VERSION $(cat "$K/VERSION")"; T=$(date
     LNG_SCRIPT="wait:120;shot:$L/over-1.png;click:373,763;wait:600;shot:$L/over-2.png;wait:54000" exec ./$EXE --disc "$CUE" ) > "$L/over.log" 2>&1 & R=$!
 for i in $(seq 480); do sleep 5; grep -q "game config .*build-release" "$L/over.log" && break; kill -0 $R 2>/dev/null || break; done
 grep -q "game config .*build-release" "$L/over.log" || { echo "FAILED: the updated game did not open (see $L/over-*.png)"; grep -v audiodiag "$L/over.log" | tail -8 | cut -c1-250; exit 1; }
-grep -m1 "codegen_setup:" "$L/over.log" | cut -c1-200; sleep 10; stop
+grep -m1 "codegen_setup:" "$L/over.log" | cut -c1-200
+PACK="$K/build-release/mods/texture-packs/SLES-03333-dualpass/made.txt"; V="version=$(sed -n 's/^VERSION = \([0-9]*\).*/\1/p' "$W/tools/assets/tr5_hdpack.py")"
+for i in $(seq 180); do grep -q "$V " "$PACK" 2>/dev/null && break; sleep 5; done; sleep 10; stop      # the launcher of the new kit makes the pack again
+echo "HD pack after the update: $(grep -m1 version= "$PACK" 2>/dev/null)"
 NOWEXE=$(exe); echo "rebuilt in $(( $(date +%s) - T )) s: version $(cat "$K/build-release/psx_game_version.txt"), program $NOWEXE (old one $OLDEXE)"
 [ "$NOWEXE" != "$OLDEXE" ] && [ "$(cat "$K/build-release/psx_game_version.txt")" = "$(cat "$K/VERSION")" ] || { echo "FAILED: still the old game"; exit 1; }
 

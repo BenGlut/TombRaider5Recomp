@@ -23,21 +23,23 @@ def step(n):
         if not r.get('ok'): fail(f'step: {r}')
 def tap(keys, after, hold=8): put(1, keys); step(hold); put(1); step(after)
 def look(name):
-    """A picture of the paused game (present_shot writes nothing while the game is paused)."""
+    """A picture of the paused game (present_shot writes nothing while it is paused); None while the screen is off or shows 24-bit film."""
     p = f'{OUT}/{name}.png'
     if os.path.exists(p): os.remove(p)
-    if not call('screenshot_hires', path=p).get('ok'): fail(f'no picture {p}')
+    if not call('screenshot_hires', path=p).get('ok'): return None
     end = time.time() + 10
     while time.time() < end:
         if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return p
         time.sleep(0.02)
     fail(f'no picture {p}')
+def logo():
+    p = look('look'); return bool(p) and rome.LOGO < rome.gold(p) < rome.SCREEN
 def title():
     """As rome.title(), in the game's own time: START past the films until the logo is there twice, two seconds apart."""
     for n in range(120):
-        if rome.LOGO < rome.gold(look('look')) < rome.SCREEN:
+        if logo():
             step(100)
-            if rome.LOGO < rome.gold(look('look')) < rome.SCREEN: step(150); return
+            if logo(): step(150); return
         elif n > 3: tap('START', 0, 6)
         step(150)
     fail('the title was never seen')
@@ -49,7 +51,8 @@ def to_the_street():
     if frame() > 200: fail(f'paused too late, at picture {frame()}')
     step(200 - frame()); title(); tap('CROSS', 30)
     for _ in range(8): step(500); tap('CROSS', 0)                  # skips the film and the opening scenes; in the level it does nothing
-    step(900 + STAND); os.remove(f'{OUT}/look.png')
+    step(900 + STAND)
+    if os.path.exists(f'{OUT}/look.png'): os.remove(f'{OUT}/look.png')
 def applied(): return call('hd_textures')['applied_draws']
 def samples():
     r = call('audio_wav', path=f'{OUT}/one.wav', tap=0, start=-1, count=1)
