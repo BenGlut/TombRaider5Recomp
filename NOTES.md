@@ -103,3 +103,6 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
   were missed until it was counted in the run (2026-12-29). Of the 264 textures the engine dumped on the route to Rome, 247 were then named.
 - Not reachable from the disc: the pause screen's background (a picture of the screen, made while playing). Not found: the French title logo as the
   game sends it (64x57 words): its top lines are in the title's atlas, its subtitle is in no file as such.
+- Counted in Rome (BB8, developer build, whole disc: 16882 pictures, 154 s, 445 MB): title 98.5 %, first street 85.6 to 90.4 % of the draws, inventory
+  100 %, 49.7 VBlanks a second, 0 underruns. What is left is flat colour (one texel; Lara's bare skin): with those packed too, once, level file 3 gave
+  98.8 and 99.2 %. They stay out of the pack: HD changes nothing there.
