@@ -68,6 +68,15 @@
   the music of the guard dogs: XA2 stream 0. 5 pieces of 4 s out of 7, and the loud passage alone (13.5 to 18.1 s), are the disc's samples:
   correlation 0.999 to 1.000, gain -0.2 to 0.0 dB. The 2 other pieces straddle a change of track.
 
+## End of the first level (2026-12-29, BB8, `tools/run/level.sh`, then `player.sh ... play end`): passed
+
+- The level is not played through. The game's "level done" byte is written: `0x800A3A54` (the current level's number is at `0x800A3B08`),
+  French disc only. Found by the places of the program that write "a byte + 1" into a byte close by, then tried one by one.
+- Developer build, then the macOS kit (571a550): the loading screen, level 2 (current level 2), walked; 49.8 VBlanks a second, 0 sound
+  underruns, the real sound device took all of the time, unknown dispatches 0, at most 226 MB. 350 million instructions interpreted on the
+  first visit, while the runtime compiler makes the level's modules.
+- The chapter codes published for New Game (L1, L2 or R1 with CROSS) do nothing on this disc: each of them starts Rome.
+
 ## Commands
 
 Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4480. The disc is read from `ISO/`, which git ignores.

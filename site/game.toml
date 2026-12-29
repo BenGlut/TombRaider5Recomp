@@ -62,14 +62,14 @@ action = "Pause"
 
 [[status]]
 area = "Title and first level (the streets of Rome), with sound"
-state = "Works at full speed for 30 minutes in the first street, played by a script on macOS; the level was not finished"
+state = "Works at full speed for 30 minutes in the first street, played by a script on macOS. The level end was forced by a memory write, not played; the second level loads and is walked"
 
 [[status]]
 area = "Memory card: a game saved, then loaded after a restart"
 state = "Works, played by a script on macOS"
 
 [[status]]
-area = "The other levels"
+area = "The levels after the second"
 state = "Not tested yet"
 
 [[status]]
@@ -78,3 +78,12 @@ state = "Not tested yet"
 
 [[known_issues]]
 text = "So far the game has only been played by a script on macOS, not by a person."
+
+[hd]
+method = "none"
+switch = ""
+command = ""
+ai_pass = false
+time = ""
+size = ""
+needs = []

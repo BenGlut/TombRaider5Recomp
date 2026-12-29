@@ -1,9 +1,9 @@
 #!/bin/bash
-# player.sh <kit.zip> <new folder> <setup|play> [save|load|soak]: what a new player does with the kit, in a hidden window and silent.
+# player.sh <kit.zip> <new folder> <setup|play> [save|load|soak|end]: what a new player does with the kit, in a hidden window and silent.
 # After the player.sh of the Wipeout 3 port.
 #   setup  unzip the kit into an empty folder, open the program, click Check tools, then Generate & rebuild (SETUP_CLICKS="x,y x,y" to override;
 #          "none" = only a picture of the window) and wait until the built game opens by itself
-#   play   open the program the setup built, press PLAY in its launcher, then run tools/run/rome.py save|load, or soak.py. PSX_HIDDEN_WINDOW=1
+#   play   open the program the setup built, press PLAY in its launcher, then run tools/run/rome.py save|load, soak.py, or level.py end (the level's end, on a card of its own). PSX_HIDDEN_WINDOW=1
 #          hides the window and leaves the launcher in place (rule C57). GAME_AUDIO=coreaudio: the real sound device, volume 0 (rule C46).
 # Heavy. The new folder goes under remote/, which git and shared/remote.sh leave alone.
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/player"; mkdir -p "$L" logs/shots; CUE="$(ls "$W"/ISO/*.cue | head -1)"
@@ -40,7 +40,7 @@ setup)
   for p in $(lsof -t "$K/build-release/$EXE"); do kill "$p"; done; exit 0 ;;   # the game this test opened, by its process id
 play)
   K="$(cd "$K" && pwd)"; listening && { echo "port 4480 is in use"; exit 1; }
-  M="$K/build-release/mods"
+  M="$K/build-release/mods"; CARDS="$K/saves-player"; [ "$4" = end ] && CARDS="$K/saves-end-$(date +%Y%m%d-%H%M%S)"    # no save there: New Game is offered first
   [ "${GAME_AUDIO:-dummy}" = dummy ] || "$PY" - "$K/build-release/settings.toml" <<'P'
 import os, re, sys
 p = sys.argv[1]; s = open(p).read() if os.path.exists(p) else ''
@@ -49,12 +49,12 @@ body = re.search(r'(?ms)^\[audio\]\n(.*?)(?=^\[|\Z)', s); kept = ''.join(l for l
 open(p, 'w').write(s[:body.start(1)] + 'volume = 0\n' + kept + s[body.end(1):])
 P
   ( cd "$K/build-release" && PSX_HIDDEN_WINDOW=1 PSX_DEBUG_SERVER=1 PSX_X_INPUT_INJECT_FULL=1 LNG_TEST_HIDDEN=1 LNG_SCRIPT="wait:60;shot:$L/launcher.png;play" \
-      exec ./$EXE --debug-port 4480 --disc "$CUE" --memcard-dir "$K/saves-player" ) > "$L/play.log" 2>&1 & R=$!
+      exec ./$EXE --debug-port 4480 --disc "$CUE" --memcard-dir "$CARDS" ) > "$L/play.log" 2>&1 & R=$!
   for _ in $(seq 1200); do listening && break; kill -0 $R 2>/dev/null || break; sleep 0.5; done
   grep -q "Play requested through the normal button action" "$L/play.log" || { echo "FAILED: the game was not started by PLAY in the launcher"; grep "\[dbg\]" "$L/play.log" | tail -3; exit 1; }
   echo "PLAY pressed in the launcher"
   : > "$L/rss.txt"; ( while p=$(lsof -nP -t -iTCP:4480 -sTCP:LISTEN | head -1); [ -n "$p" ]; do ps -o rss= -p "$p" >> "$L/rss.txt"; sleep 10; done ) > /dev/null 2>&1 &
-  case "${4:-save}" in soak) "$PY" tools/run/soak.py; c=$? ;; *) SAVES="$K/saves-player" "$PY" tools/run/rome.py "${4:-save}"; c=$? ;; esac
+  case "${4:-save}" in soak) "$PY" tools/run/soak.py; c=$? ;; end) "$PY" tools/run/level.py end; c=$? ;; *) SAVES="$K/saves-player" "$PY" tools/run/rome.py "${4:-save}"; c=$? ;; esac
   echo "memory at most $(sort -n "$L/rss.txt" | tail -1 | awk '{printf "%d", $1/1024}') MB, $(find "$M" -type f | wc -l | tr -d ' ') files under mods/"
   grep -v 'overflow dropped' "$L/play.log" | tail -5 | cut -c1-300; exit $c ;;
 *) sed -n 2,6p "$0"; exit 2 ;;

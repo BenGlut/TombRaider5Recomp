@@ -9,4 +9,5 @@ First version.
 - The game starts, shows its title and plays its first level, the streets of Rome, on macOS, with the sound of the disc and the free
   OpenBIOS: no BIOS file to find.
 - A game saved on the memory card loads again after a restart.
+- The end of the first level leads to the second one (checked by writing the game's "level done" value: not played through).
 - A kit for macOS, Windows and Linux: the game is built on your computer from your own disc (Europe, French, SLES-03333).
