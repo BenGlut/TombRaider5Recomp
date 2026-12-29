@@ -75,7 +75,7 @@ action = "Pause"
 
 [[status]]
 area = "Title and first level (the streets of Rome), with sound"
-state = "Works at full speed for 30 minutes in the first street, played by a script on macOS. The level end was forced by a memory write, not played; the second level loads and is walked"
+state = "Works at full speed for 30 minutes in the first street: a script on macOS played about 12 of them, then Lara stood still. The level end was forced by a memory write, not played; the second level loads and is walked"
 
 [[status]]
 area = "Memory card: a game saved, then loaded after a restart"
