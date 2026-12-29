@@ -28,6 +28,16 @@ for keys, n in (('UP', 120), ('LEFT', 40), ('UP', 120), ('RIGHT', 80), ('UP', 12
 count('walked', 'first street, walking'); standing('before', 'before the inventory')
 press('SELECT', hold=8, after=30); frames(300); count('opening'); standing('inventory', 'inventory'); press('TRIANGLE', hold=8, after=30); frames(300); standing('after-inventory', 'after the inventory, the same view')
 press('START', hold=8, after=30); frames(300); count('pausing'); standing('pause', 'pause screen'); press('START', hold=8, after=30); frames(300); standing('after-pause', 'after the pause, the same view')
+def state(op):
+    r = call('savestate', op=op, slot=3)
+    if not r.get('ok'): fail(f'savestate {op}: {r}')
+    frames(300); got = call('savestate_status')
+    if not got.get('last_ok'): fail(f'savestate {op} was refused: {got}')
+state('save'); put(1, 'UP'); frames(120); put(1); frames(60)          # HD must be there again after a loaded state, and after a second load
+for name in ('loaded-state', 'loaded-state-again'):
+    state('load'); standing(name, name)
+    if not scenes[name][0]: fail(f'no HD draw after the {name}')
+    put(1, 'UP'); frames(120); put(1); frames(60)
 h = call('hd_textures'); say('HD engine', {k: v for k, v in h.items() if k not in ('id', 'ok', 'root') and isinstance(v, int) and v})
 if os.environ.get('HD_DUMP'): call('hd_textures', dump=0); frames(300)
 rome.speed(); count('after')

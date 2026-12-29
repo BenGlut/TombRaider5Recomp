@@ -42,6 +42,9 @@ overlay_cache = true
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dithering draws its 4x4 pattern on the console's own grid: at 4x every dot is 4 dots wide and hides the textures. Off shows no
+# colour bands here (compared in Rome, HD on, 2026-12-29). A player who wants the console's look picks Display > Dithering in the game's menu.
+dithering = "off"
 
 [controller]
 default_mode = "digital"

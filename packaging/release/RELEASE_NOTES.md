@@ -1,11 +1,18 @@
 Tomb Raider Chronicles (Europe, French, SLES-03333) as a native program, built on your computer from your own disc.
 
+**Repaired in 0.2.1**
+
+- **With HD textures on, loading a save state showed the disc's textures** until the game loaded its next level (0.2.0). Save states made
+  with 0.2.1 bring the HD textures back at once. A save state made with 0.2.0 does not hold what is needed: after loading it you still see the
+  disc's textures until the next level or a memory card load; then save the state again.
+- The console's dithering (its grid of dots) is now off by default: **Display > Dithering** in the game's menu brings it back.
+- **Updating**: unzip this kit over your folder, open the game and click **Generate & rebuild**. Saves, settings and mods stay.
+
 **New in 0.2.0**
 
 - **HD textures**, made on your computer from your own disc: turn on **HD Textures (from your disc)** in the launcher's Mods page, then
   Play. About 500 MB, a few minutes, once (the first time it also downloads the Real-ESRGAN program, about 50 MB). Films, the loading and
   legal screens, the bonus gallery and surfaces of one flat colour stay as on the disc.
-- **Updating**: unzip this kit over your folder, open the game and click **Generate & rebuild**. Saves, settings and mods stay.
 
 **Still an early version**: a script played it on macOS, no person yet. The first level was walked in its first street; its end was forced by
 writing the game's own "level done" value, not played through; the second level then loads and is walked. The levels after it are not tested.
@@ -20,7 +27,7 @@ code, picture, sound or BIOS of Sony is in it.
 |---|---|---|---|
 | Kit set up from a disc | yes | not tested | not tested |
 | HD textures, seen in the title menu and the first street of Rome | yes | not tested | not tested |
-| Update from 0.1.0: saves, settings and a save state kept | yes | not tested | not tested |
+| Update from 0.2.0: saves, settings and save states kept | yes | not tested | not tested |
 | Save, quit, load | yes | not tested | not tested |
 
 Unofficial fan project, not connected to the owners of Tomb Raider. Keep the built game for yourself.

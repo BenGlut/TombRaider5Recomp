@@ -130,3 +130,15 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
 - Lara's shadow (rule of Tomb Raider II's black shadow): the same view, HD on and HD off, shows the same soft dark oval. No repair needed.
 - Not tested: Windows, Linux, a person playing, HD past the first street of Rome, the update with HD then switched on.
 - Dithering: 0.2.0 keeps the engine's default ("on"). The three modes are compared for 0.3.0 (rule C92, ROUTE=tools/run/dither.py tools/run/hd.sh play).
+
+## Dithering (0.2.1, rule C92, 2026-12-29)
+- Compared in Rome with HD on at 4x: title, the first street standing and walked, inventory, pause (`ROUTE=tools/run/dither.py tools/run/hd.sh play`).
+  "on" shows the console's grid of dots on walls and sky; "off" shows none and no band of colour; "fine" looks like "off". The pause and its copy of
+  the picture are right in all three. `[video] dithering = "off"` in game.toml.
+- A test pack made with `TR5_HD_TINT` stays in build-release/mods until `tools/run/hd.sh pack` is run again: make the pack before any picture.
+
+## 0.2.1: HD textures after a save state (2026-12-29)
+- 0.2.0 (engine 042dc5e4): after a save state is loaded, no HD draw until the game uploads its textures again (next level load or card load).
+  Seen by the film script: 0 HD draws over 30 s after a load, with HD on since power on.
+- 0.2.1: engine kit-common-next-3 (a5f6143a), which keeps the uploads beside a state (897af1a9, sidecar written by the new build). A state saved
+  by 0.2.0 has no sidecar: the disc's textures until the next load. `tools/run/hd.py` now saves a state and loads it twice, and fails with no HD draw.

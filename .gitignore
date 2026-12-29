@@ -98,3 +98,6 @@ starvation_dump.jsonl
 /remote/
 /saves-test/
 *.sbi
+
+# Film takes: pictures and sound of the game, never committed.
+/hero/
