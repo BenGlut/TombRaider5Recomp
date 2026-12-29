@@ -87,3 +87,15 @@ tools/heavy_lock.sh tombraider5-gen tools/run/generate.sh
 tools/heavy_lock.sh tombraider5-build tools/run/build.sh
 tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/first_run.py
 ```
+
+## Level data on the disc (2026-12-29)
+- A level file of GAMEWAD.OBJ: the loading picture at 0 (512x240, 16 bits), the code modules from 0x42000, sound, the texture block, the rooms.
+- Rooms: a table of 80 bytes a room (the first five words are the sizes of data, doors, sectors, lights and meshes), then the rooms' blocks one after
+  the other, then the floor data. Sector: u16 floor-data index, u16, pit room, floor/256, sky room, ceiling/256; index z + x * x_size.
+- A finish trigger (action type 7 of a trigger) is in only 6 of the 15 level files; Rome ends by script. No script of ours reaches an exit by play.
+
+## HD textures (0.2.0, started 2026-12-29)
+- The texture block is The Last Revelation's (512 KB of video memory, palettes in the last columns, 16-byte face records): its reader works as it is,
+  only the block's place differs, found by the empty palette columns at its end (tools/assets/tr5_textures.py). Level file 3 (Rome): 1239 pictures.
+- Not covered: the loading pictures and the title (16-bit pictures).
+- Proof: `tools/run/hd.sh [level files]` (counts `applied_draws` per scene).
