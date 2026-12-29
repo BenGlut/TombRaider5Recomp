@@ -17,7 +17,9 @@ def count(name, keep=None):
     shot('hd-' + name)
 def standing(name, keep=None): count(name + '-pre'); frames(600); count(name, keep)                        # the same view each time
 
-call('turbo', enabled=0); frames(200); rome.title(); count('title', 'title menu')
+call('turbo', enabled=0)
+if os.environ.get('HD_DUMP'): say('dump', call('hd_textures', dump=1).get('dump'))       # before the level's textures are sent
+frames(200); rome.title(); count('title', 'title menu')
 press('CROSS', hold=8, after=30); call('turbo', enabled=1)
 for _ in range(8): frames(500); press('CROSS', hold=8, after=0)              # skips the film and the opening scenes
 frames(900); call('turbo', enabled=0); frames(100); count('loading', 'New Game, the film and the loading screen')
@@ -27,6 +29,7 @@ count('walked', 'first street, walking'); standing('before', 'before the invento
 press('SELECT', hold=8, after=30); frames(300); count('opening'); standing('inventory', 'inventory'); press('TRIANGLE', hold=8, after=30); frames(300); standing('after-inventory', 'after the inventory, the same view')
 press('START', hold=8, after=30); frames(300); count('pausing'); standing('pause', 'pause screen'); press('START', hold=8, after=30); frames(300); standing('after-pause', 'after the pause, the same view')
 h = call('hd_textures'); say('HD engine', {k: v for k, v in h.items() if k not in ('id', 'ok', 'root') and isinstance(v, int) and v})
+if os.environ.get('HD_DUMP'): call('hd_textures', dump=0); frames(300)
 rome.speed(); count('after')
 json.dump(scenes, open(f'{W}/logs/hd-scenes.json', 'w'), indent=1)
 report()
