@@ -1,43 +1,63 @@
 {
- "version": "0.2.0",
+ "version": "0.2.1",
  "counter": "applied_draws",
- "where": "kit of commit f9b21df set up as a new player would, macOS on a Mac mini M4, OpenGL 4x, hidden window: switch turned on by a click in the launcher, pack made by the launcher, then title, New Game, the first street of Rome, inventory, pause; 49.7 of 50 VBlanks a second (tools/run/kit_hd.sh)",
+ "where": "0.2.1, engine a5f6143a, macOS on a Mac mini M4, OpenGL 4x, hidden window. Title to 'loaded-state-again': the developer build of commit 95b092f, tools/run/hd.sh play (pack version 1; version 2 changes only the transparency of 697 of the same pictures). 'kit' scenes: the kit of commit aab1e2d after its update over 0.2.0 by the player's path, pack version 2 (tools/run/update.sh)",
  "scenes": {
   "title menu": [
-   148712,
-   151024
+   144462,
+   146744
   ],
   "New Game, the film and the loading screen": [
-   3310683,
-   3680546
+   3314178,
+   3684397
   ],
   "first street, standing at the start": [
-   513938,
-   568611
+   512252,
+   566746
   ],
   "first street, walking": [
-   348893,
-   398743
+   348885,
+   398735
   ],
   "before the inventory": [
-   289543,
-   338173
+   287645,
+   335950
   ],
   "inventory": [
-   263287,
-   263287
+   264166,
+   264166
   ],
   "after the inventory, the same view": [
-   287741,
-   336034
+   288709,
+   337151
   ],
   "pause screen": [
-   30702,
-   49966
+   30804,
+   50132
   ],
   "after the pause, the same view": [
-   289690,
-   338289
+   288733,
+   337174
+  ],
+  "loaded-state": [
+   288702,
+   337189
+  ],
+  "loaded-state-again": [
+   289653,
+   338305
+  ],
+  "kit: street after the card save loaded": [
+   211777,
+   236800
+  ],
+  "kit: a new save state loaded": [
+   211745,
+   236743
+  ],
+  "kit: its second load": [
+   211745,
+   236743
   ]
  },
  "files": {
@@ -50,7 +70,8 @@
   "Full-screen pictures of 16-bit colour are not in the pack: the 8 legal screens at the start (GAMEWAD entries 41..48), the loading picture of each of the 15 level files, and the 42 storyboards and drawings of the bonus gallery (entries 30..32).",
   "Polygons of one flat colour (one texel) have nothing to enlarge, Lara's bare skin and shadow among them: they are most of what keeps its original in play (with them put in a test pack, the start of the first street went to 98.8 % and the walk to 99.2 %).",
   "The French subtitle lines of the title logo were not found as such on the disc: they stay original.",
-  "Pause screen: the still of the room behind the menu is taken to be made by the game from its own screen at run time; not checked draw by draw."
+  "Pause screen: the still of the room behind the menu is taken to be made by the game from its own screen at run time; not checked draw by draw.",
+  "a save state made with 0.2.0: the disc's textures until the next level or memory card load (0 of 241377 draws)"
  ],
  "passes": {
   "both": 9718,
