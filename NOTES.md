@@ -122,3 +122,11 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
   brought its position back (46 places in memory), the card save loads (41 places), volume 80 kept.
 - Then five minutes of Rome with the real sound device, HD off: worst minute 49.73 VBlanks a second, 0 underruns, sound taken 1.000.
 - The script's click on "Generate & rebuild" is 373,763 when the launcher shows the update notice (766 without it).
+
+## 0.2.0 handed over (2026-12-29)
+- Kit built from d40f27b (SHA-256 b29294d680eee09d...). Commits after it: test scripts and these notes only.
+- HD switch clicked in the launcher and draws counted at 4x on the kit of f9b21df; between it and d40f27b: the update check in the setup program
+  and texts, nothing the running game uses.
+- Lara's shadow (rule of Tomb Raider II's black shadow): the same view, HD on and HD off, shows the same soft dark oval. No repair needed.
+- Not tested: Windows, Linux, a person playing, HD past the first street of Rome, the update with HD then switched on.
+- Dithering: 0.2.0 keeps the engine's default ("on"). The three modes are compared for 0.3.0 (rule C92, ROUTE=tools/run/dither.py tools/run/hd.sh play).

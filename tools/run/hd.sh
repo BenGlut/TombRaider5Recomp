@@ -16,7 +16,7 @@ play)
   rm -rf "$P/dumps" logs/hddumps
   printf 'format_version = 2\n\n[[package]]\nid = "tr5.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr5.hd-textures"\nid = "hd-textures"\nenabled = true\n' > build-release/mods/state.toml
   [ -n "$NOHD" ] && rm -f build-release/mods/state.toml
-  rm -f saves-test/card*.mcd; IR="${IR:-4x}" tools/run/run.sh build-release tools/run/hd.py; rc=$?
+  rm -f saves-test/card*.mcd; IR="${IR:-4x}" tools/run/run.sh build-release "${ROUTE:-tools/run/hd.py}"; rc=$?
   rm -f build-release/mods/state.toml
   [ -d "$P/dumps" ] && { ls "$P/dumps" > logs/hddumps.txt; mv "$P/dumps" logs/hddumps; }
   exit $rc ;;
