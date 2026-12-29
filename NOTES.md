@@ -106,3 +106,12 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
 - Counted in Rome (BB8, developer build, whole disc: 16882 pictures, 154 s, 445 MB): title 98.5 %, first street 85.6 to 90.4 % of the draws, inventory
   100 %, 49.7 VBlanks a second, 0 underruns. What is left is flat colour (one texel; Lara's bare skin): with those packed too, once, level file 3 gave
   98.8 and 99.2 %. They stay out of the pack: HD changes nothing there.
+
+## HD from the kit, by the launcher (2026-12-29)
+- `tools/run/kit_hd.sh on <set up kit folder> "193,586 64,586"` (window 1100x880): Mods, the mod, its switch, PLAY. The pack is made by the
+  launcher as soon as the switch is on (it downloads Real-ESRGAN there, 52 MB): 16,882 pictures, 471 MB.
+- OpenGL 4x on a Mac mini M4, applied draws: title 98.5 %, New Game/film/loading 90.0 %, first street 90.4 % standing and 87.5 % walking,
+  inventory 100 %, pause 61.4 %; 49.7 VBlanks a second, no underrun, no unknown code. 512 MB of pictures are preloaded, the other 2,609 are
+  decoded on demand.
+- Not in the pack: 65 full-screen 16-bit pictures (GAMEWAD 41..48 legal screens, one loading picture per level file, 42 gallery pictures in
+  30..32). Whether the engine draws them from textures was not looked into; if it does not, a texture pack cannot cover them.
