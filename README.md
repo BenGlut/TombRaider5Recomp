@@ -71,6 +71,9 @@
 On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a
 graphics card were not tested there.
 
+On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.2.0 kit and played the first street of Rome, without the HD
+textures (speed and sound were not measured there).
+
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
 tested. Tell us how far you get: [open an issue](https://github.com/BenGlut/TombRaider5Recomp/issues) with your system and the place
 in the game.
