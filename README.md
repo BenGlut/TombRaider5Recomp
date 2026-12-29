@@ -61,8 +61,8 @@
 
 | Area | State |
 |---|---|
-| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | The first level, the streets of Rome, starts and is walked. Its end was reached by writing the game's own "level done" value in memory, not by playing through: the next level then loads and is walked. The 30-minute test stayed in the first street; the levels after the second are not tested yet |
-| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | Full speed of the French console through 30 minutes on an Apple Silicon Mac mini, at the kit's four times the console's resolution (49.7 of 50 steps a second in the slowest minute) |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> **Levels** | The first level, the streets of Rome, starts and is walked. Its end was reached by writing the game's own "level done" value in memory, not by playing through: the next level then loads and is walked. The 30-minute test stayed at the start of the first street; the levels after the second are not tested yet |
+| <img src="docs/readme/i-speed.svg" width="24" height="24" alt=""> **Speed** | Full speed of the French console through 30 minutes on an Apple Silicon Mac mini, at the kit's four times the console's resolution (49.7 of 50 steps a second in the slowest minute). Count about 12 of those minutes as play: Lara then stayed on one spot until the end |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | Music and effects of the disc, with no gap in those 30 minutes. The music of the first level, recorded while playing, is the disc's, at the same level |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | A game saved in the first level, then loaded after a restart |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS is built in |

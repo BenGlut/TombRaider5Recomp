@@ -57,6 +57,10 @@
 - 30.3 minutes in the first street of Rome after loading the save: the slowest minute 49.74 VBlanks a second, 0 sound underruns, the real sound
   device took 1.000 of the time (volume 0), unknown dispatches 0, at most 250 MB of memory, 84.6 million instructions interpreted.
 - The script's moves keep Lara near the start of that street: it says nothing about the rest of the level.
+- Looked at again on 2026-12-29 (rule C98), 29 pictures, one a minute: alive and in the level all along, 0 deaths, but on the same spot from about
+  minute 13 to the end. Count about 12 of 30 minutes as play. Sound heard: 1012 s at minute 28 (1800 s of run). The script of that run read
+  neither health nor position; `tools/run/soak.py` now does, and counts only the played half minutes (Lara: x at 0x801CBA90, health 30 bytes
+  before, French disc, streets of Rome).
 - It ran at 4x internal resolution, the kit's default (`internal resolution 4x` in the player's log).
 
 ## Film and music (2026-12-28, BB8, `tools/run/film.sh`, then `tools/run/music.py`)
