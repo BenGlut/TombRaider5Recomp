@@ -66,6 +66,7 @@
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> **Sound** | Music and effects of the disc, with no gap in those 30 minutes. The music of the first level, recorded while playing, is the disc's, at the same level |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **Memory card** | A game saved in the first level, then loaded after a restart |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS is built in |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **HD textures** | Optional, made on your computer from your own disc. Seen on macOS in the title menu and the first street of Rome, at full speed |
 
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
 tested. Tell us how far you get: [open an issue](https://github.com/BenGlut/TombRaider5Recomp/issues) with your system and the place
@@ -141,6 +142,16 @@ settings in the setup window. The game asks for two free blocks on the card. Kee
 > ```bash
 > xattr -dr com.apple.quarantine ~/Documents/TombRaiderChronicles
 > ```
+
+### HD textures (optional)
+
+In the launcher, open **Mods**, turn on **HD Textures (from your disc)**, then press **▶ PLAY**. The pack is made from your disc, once
+(about 500 MB, a few minutes on a recent Apple Silicon Mac; the first time it also downloads the Real-ESRGAN program, about 50 MB). It
+needs OpenGL, and a graphics card with Vulkan or Metal for the AI pass. Films, the loading and legal screens, the bonus gallery and
+surfaces of one flat colour stay as on the disc. Tried on macOS only.
+
+**Updating from an older version:** unzip the new kit over your folder, open the game and click **Generate & rebuild**. Saves, settings and
+mods stay.
 
 ## Controls
 

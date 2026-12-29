@@ -1,0 +1,61 @@
+{
+ "version": "0.2.0",
+ "counter": "applied_draws",
+ "where": "kit of commit f9b21df set up as a new player would, macOS on a Mac mini M4, OpenGL 4x, hidden window: switch turned on by a click in the launcher, pack made by the launcher, then title, New Game, the first street of Rome, inventory, pause; 49.7 of 50 VBlanks a second (tools/run/kit_hd.sh)",
+ "scenes": {
+  "title menu": [
+   148712,
+   151024
+  ],
+  "New Game, the film and the loading screen": [
+   3310683,
+   3680546
+  ],
+  "first street, standing at the start": [
+   513938,
+   568611
+  ],
+  "first street, walking": [
+   348893,
+   398743
+  ],
+  "before the inventory": [
+   289543,
+   338173
+  ],
+  "inventory": [
+   263287,
+   263287
+  ],
+  "after the inventory, the same view": [
+   287741,
+   336034
+  ],
+  "pause screen": [
+   30702,
+   49966
+  ],
+  "after the pause, the same view": [
+   289690,
+   338289
+  ]
+ },
+ "files": {
+  "looked_at": 30,
+  "with_pictures": 9,
+  "read_by_the_tool": 1
+ },
+ "left_out": [
+  "The 8 films (FMV0..FMV7) are video, not textures.",
+  "Full-screen pictures of 16-bit colour are not in the pack: the 8 legal screens at the start (GAMEWAD entries 41..48), the loading picture of each of the 15 level files, and the 42 storyboards and drawings of the bonus gallery (entries 30..32).",
+  "Polygons of one flat colour (one texel) have nothing to enlarge, Lara's bare skin and shadow among them: they are most of what keeps its original in play (with them put in a test pack, the start of the first street went to 98.8 % and the walk to 99.2 %).",
+  "The French subtitle lines of the title logo were not found as such on the disc: they stay original.",
+  "Pause screen: the still of the room behind the menu is taken to be made by the game from its own screen at run time; not checked draw by draw."
+ ],
+ "passes": {
+  "both": 9718,
+  "first_only": 1,
+  "original": 66,
+  "why": "Counted in distinct drawings (16,882 names share 9,719 drawings). One came back damaged from the graphics card at pass 2 and keeps pass 1. The 66 originals are the 65 full-screen pictures above and the subtitle of the logo."
+ }
+}
