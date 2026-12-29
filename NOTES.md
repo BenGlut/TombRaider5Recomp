@@ -147,3 +147,15 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
   rim of black dots without the line. Line taken, pack version 2.
 - Trial with the new engine (bb8, HD on, 4x, `tools/run/hd.sh play`): HD draws applied 90.4 % at the start of the street, 85.6 % after a saved state is
   loaded and 85.6 % after its second load; 49.8 VBlanks a second; unknown 0; 2 sound underruns over the whole route (silent device).
+
+### Proof of 0.2.1: the update over 0.2.0 by the player's path (bb8, 2026-12-29, kit of aab1e2d, `tools/run/update.sh`)
+- 0.2.0 public kit set up, HD on. In 0.2.0: 211,275 of 234,981 draws in HD, then 0 of 239,685 after a save state was loaded (the defect).
+- New kit unzipped over it: the launcher says the folder holds 0.2.0, Generate & rebuild, version 0.2.1, card unchanged, pack made again (version 2),
+  volume 80 kept.
+- The 0.2.0 state loads (45 places hold its position): 0 of 241,377 draws in HD, and 0 of 239,685 at its second load.
+- The card save loads (42 places): 211,777 of 236,800 draws in HD, 0 underruns, dithering 0. A state saved then, loaded twice: 211,745 of
+  236,743 draws in HD both times.
+- Five minutes of Rome with the real sound device: worst minute 49.74 VBlanks a second, 0 underruns, sound taken 1.000, unknown 0.
+- The pictures the script takes in the game were erased by the film run in the same job: the HD figures are the engine's own counters; the
+  pictures kept (logs/update/*.png) show the launcher. Never chain a run.sh job behind a proof whose pictures are still to be read.
+- A launcher script holds 64 steps (and 2047 letters); with HD on and no pack, the launcher prepares the pack when it opens and takes PLAY only after.

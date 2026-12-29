@@ -5,9 +5,10 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 ## 0.2.1 (2026-12-29)
 
 - **Repaired: with HD textures on, loading a save state showed the disc's textures** until the game loaded its next level. Save states made
-  with 0.2.1 bring the HD textures back at once. A save state made with 0.2.0 does not hold what is needed: after loading it, the textures
-  are the disc's until the next level (or a memory card load); save it again with 0.2.1.
-- HD textures: no more black dots around the lights. The HD pictures are made again, once, at the first Play after the update.
+  with 0.2.1 bring the HD textures back at once.
+- **A save state made with 0.2.0 loads, but shows the disc's textures** (it does not hold what is needed; in the test, 0 of 241,377 draws in
+  HD) until the next level or a memory card load. Once the HD textures are back, save the state again.
+- HD textures: no more black dots around the lights. The HD pictures are made again, once, when the game is first opened after the update.
 - The console's dithering (its grid of dots) is off by default: **Display > Dithering** in the game's menu brings it back.
 - Newer common engine, with its other corrections of HD textures.
 
