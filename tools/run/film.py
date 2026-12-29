@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""film.py <folder> hd|original|sound: one start of the game for the site's HD film. From power on the game is paused and only ever advanced picture
+"""film.py <folder> warm|hd|original|sound: one start of the game for the site's HD film. From power on the game is paused and only ever advanced picture
 by picture, and every input is given at the same picture number: the three starts are the same run. To the streets of Rome by New Game, then SCENE
 (the pad's inputs), every VBlank of it (50 a second):
   hd        frames-hd/: HD textures (the mod on from power on), dithering off
   original  frames-original/: the disc's textures (the mod off), the console's dithering
   sound     the same run at a stretch: sound.wav, then take.txt and inputs.txt for the three
+A first start, warm, is thrown away: the first run after a build did not end with the same memory as the next ones.
 No save state: the take must also work with engines where a loaded state does not bring the HD textures back (0.2.0). Needs the measure build
 with the pack in place (a player's build keeps no history of the sound): tools/run/film.sh does it all. Heavy. After hdtake.py of Tomb Raider IV."""
 import hashlib, json, os, sys, time
@@ -61,16 +62,17 @@ def samples():
 
 to_the_street()
 first, n0, a = frame(), applied(), samples() if MODE == 'sound' else 0
-if MODE != 'sound': os.makedirs(f'{OUT}/frames-{MODE}', exist_ok=True)
+if MODE not in ('warm', 'sound'): os.makedirs(f'{OUT}/frames-{MODE}', exist_ok=True)
 at = 0
 for keys, n in SCENE:
     put(1, keys)
-    if MODE == 'sound': step(n); continue
+    if MODE in ('warm', 'sound'): step(n); continue
     for _ in range(n):
         step(1); p = f'{OUT}/frames-{MODE}/f{at:04d}.png'; at += 1
         if os.path.exists(p): os.remove(p)
         if not call('screenshot_hires', path=p).get('ok'): fail('no picture')
 put(1)
+if MODE == 'warm': print('FILM OK warm'); sys.exit()
 mark = hashlib.sha256(b''.join(ram(0x80000000 + o, 0x4000) for o in range(0, 0x200000, 0x4000))).hexdigest()[:16]
 miss = call('dispatch_stats').get('miss_total')
 got = dict(first=first, end=frame(), memory=mark, hd_draws=applied() - n0, miss=miss)

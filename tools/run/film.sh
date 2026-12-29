@@ -8,10 +8,14 @@ rm -rf "$B/mods/texture-packs/SLES-03333-dualpass"; mkdir -p "$B/mods/texture-pa
 printf 'format_version = 2\n\n[[package]]\nid = "tr5.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr5.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$B/mods/state.toml"
 rm -rf $F; mkdir -p $F; trap 'rm -rf "$F/frames-hd" "$F/frames-original"' EXIT;     # gigabytes of raw pictures are never brought back
  cp "$B/mods/state.toml" $F/state.toml
-for m in hd original sound; do
-  rm -f saves-test/card*.mcd; rm -f "$B/mods/state.toml"; [ $m = original ] || cp $F/state.toml "$B/mods/state.toml"
-  IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh $B tools/run/film.py "$W/$F" $m || { rm -f "$B/mods/state.toml"; exit 1; }
-done
+take() {
+  rm -f saves-test/card*.mcd; rm -f "$B/mods/state.toml"; [ $1 = original ] || cp $F/state.toml "$B/mods/state.toml"
+  IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh $B tools/run/film.py "$W/$F" $1 || { rm -f "$B/mods/state.toml"; exit 1; }
+}
+for m in warm hd original; do take $m; done
+# the HD start once more if it did not end as the original one did: something still settled in the first runs
+"$PY" -c 'import json, sys; a, b = (json.load(open(f"{sys.argv[1]}/{m}.json"))["memory"] for m in ("hd", "original")); sys.exit(a != b)' $F || { echo "hd: not the same run, again"; take hd; }
+take sound
 rm -f "$B/mods/state.toml" $F/state.toml
 mkdir -p $F/hd $F/original $F/stills
 for side in hd original; do
