@@ -2,6 +2,9 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 (not released)
+- HD Textures: a switch in the launcher's Mods page makes a pack from your own disc (two passes: outlines, then AI) and the game draws with it.
+
 ## 0.1.0 (2026-12-28)
 
 First version.
