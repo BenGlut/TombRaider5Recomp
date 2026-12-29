@@ -68,6 +68,9 @@
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> **BIOS** | None to find: the free OpenBIOS is built in |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> **HD textures** | Optional, made on your computer from your own disc. Seen on macOS in the title menu and the first street of Rome, at full speed |
 
+On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed, sound and a
+graphics card were not tested there.
+
 This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller is not
 tested. Tell us how far you get: [open an issue](https://github.com/BenGlut/TombRaider5Recomp/issues) with your system and the place
 in the game.
@@ -88,7 +91,7 @@ Taken from this port, played by a script. The pictures in the level are at four 
 |:---:|:---:|:---:|
 | Apple Silicon (M1 or newer) | Windows 10 / 11, 64-bit | x64 |
 | `…-macos-arm64.zip` | `…-windows-x64.zip` | `…-linux-x64.zip` |
-| Installed and played by a script | Built automatically, not yet played | Built automatically, not yet played |
+| Installed and played by a script | Built automatically, not yet played | Starts on Ubuntu 24.04, not yet played |
 
 All three are on the **[latest release page](https://github.com/BenGlut/TombRaider5Recomp/releases/latest)**. Unzip yours into a folder
 of its own, for example `Documents/TombRaiderChronicles`.
