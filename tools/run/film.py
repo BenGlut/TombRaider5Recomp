@@ -23,10 +23,11 @@ def step(n):
         if not r.get('ok'): fail(f'step: {r}')
 def tap(keys, after, hold=8): put(1, keys); step(hold); put(1); step(after)
 def look(name):
-    """A picture of the paused game: asked for, then written with the next one."""
+    """A picture of the paused game (present_shot writes nothing while the game is paused)."""
     p = f'{OUT}/{name}.png'
     if os.path.exists(p): os.remove(p)
-    picture(p); step(2); end = time.time() + 10
+    if not call('screenshot_hires', path=p).get('ok'): fail(f'no picture {p}')
+    end = time.time() + 10
     while time.time() < end:
         if os.path.exists(p) and open(p, 'rb').read()[-8:-4] == b'IEND': return p
         time.sleep(0.02)
