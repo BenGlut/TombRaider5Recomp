@@ -1,63 +1,63 @@
 {
- "version": "0.2.1",
+ "version": "0.3.0",
  "counter": "applied_draws",
- "where": "0.2.1, engine a5f6143a, macOS on a Mac mini M4, OpenGL 4x, hidden window. Title to 'loaded-state-again': the developer build of commit 95b092f, tools/run/hd.sh play (pack version 1; version 2 changes only the transparency of 697 of the same pictures). 'kit' scenes: the kit of commit aab1e2d after its update over 0.2.0 by the player's path, pack version 2 (tools/run/update.sh)",
+ "where": "0.3.0, engine 1acccd5c, macOS on a Mac mini M4, OpenGL 4x, hidden window, pack version 2 (the pictures of 0.2.1). Title to 'loaded-state-again': the developer build of commit c2d338d, tools/run/hd.sh play. 'kit' scenes: the 0.3.0 kit after its update over 0.2.1 by the player's path (tools/run/update.sh, kit of commit 8cdbb27)",
  "scenes": {
   "title menu": [
    144462,
-   146744
+   146756
   ],
   "New Game, the film and the loading screen": [
-   3314178,
-   3684397
+   3309409,
+   3679266
   ],
   "first street, standing at the start": [
-   512252,
-   566746
+   510537,
+   564839
   ],
   "first street, walking": [
-   348885,
-   398735
+   350919,
+   400997
   ],
   "before the inventory": [
-   287645,
-   335950
+   287634,
+   335880
   ],
   "inventory": [
    264166,
    264166
   ],
   "after the inventory, the same view": [
-   288709,
-   337151
+   287790,
+   336049
   ],
   "pause screen": [
    30804,
    50132
   ],
   "after the pause, the same view": [
-   288733,
-   337174
+   287807,
+   336089
   ],
   "loaded-state": [
-   288702,
-   337189
+   288724,
+   337199
   ],
   "loaded-state-again": [
-   289653,
-   338305
+   288724,
+   337199
   ],
   "kit: street after the card save loaded": [
-   211777,
-   236800
+   213163,
+   238346
   ],
   "kit: a new save state loaded": [
-   211745,
-   236743
+   211718,
+   236724
   ],
   "kit: its second load": [
-   211745,
-   236743
+   211718,
+   236724
   ]
  },
  "files": {
