@@ -163,3 +163,13 @@ tools/heavy_lock.sh tombraider5-first tools/run/run.sh build-release tools/run/f
 - The pictures the script takes in the game were erased by the film run in the same job: the HD figures are the engine's own counters; the
   pictures kept (logs/update/*.png) show the launcher. Never chain a run.sh job behind a proof whose pictures are still to be read.
 - A launcher script holds 64 steps (and 2047 letters); with HD on and no pack, the launcher prepares the pack when it opens and takes PLAY only after.
+
+## 0.3.0: what was counted and what was left (2027-01-02)
+- No half size texture copies to add: in the film's scene of the first street, 23,947 textured primitives in 30 samples, every one but the 3,992 of
+  a single texel finds a picture of the pack (`tools/run/walls.sh tools/run/hd_miss.py`; the palette hash covers the first entries of the palette,
+  as many as the picture uses). The disc's tables name the near and the far records both. Other levels: not counted.
+- The loading picture can be replaced: the game sends 512 x 256 words from the head of the level file, with bit 15 set on every dot, and the engine
+  takes `screens-texture-replacements/<crc32>-00000000.png`. Seen in HD with a pack of 10 textures. With the whole pack it keeps its original: the
+  textures fill the 512 MiB preload, the picture is decoded too late and the turning wheel drawn over it ends the upload. To do in 0.4.0: the
+  engine preloads the screen pictures first.
+

@@ -1,5 +1,16 @@
 Tomb Raider Chronicles (Europe, French, SLES-03333) as a native program, built on your computer from your own disc.
 
+**New in 0.3.0**
+
+- **A newer common engine**, with its corrections of sound, display and HD textures.
+- **Windows**: the set-up now builds in folders with long names (up to 128 characters), and names the first error when a folder cannot be
+  used.
+- **Linux**: a failed download of a build tool no longer leaves the game running slowly.
+- The kits no longer carry the test memory cards of the engine.
+- A correction: of the 30-minute run published with 0.2.1, Lara moved for about 12 minutes, then stayed on one spot.
+- With HD textures, **the loading screen keeps its original picture**. The HD pictures are not made again.
+- **Updating**: unzip this kit over your folder, open the game and click **Generate & rebuild**. Saves, settings and mods stay.
+
 **Repaired in 0.2.1**
 
 - **With HD textures on, loading a save state showed the disc's textures** until the game loaded its next level (0.2.0). Save states made
@@ -9,7 +20,6 @@ Tomb Raider Chronicles (Europe, French, SLES-03333) as a native program, built o
 - HD textures: **no more black dots around the lights**. The HD pictures are made again, once, when the game is first opened after the update
   (a few minutes).
 - The console's dithering (its grid of dots) is now off by default: **Display > Dithering** in the game's menu brings it back.
-- **Updating**: unzip this kit over your folder, open the game and click **Generate & rebuild**. Saves, settings and mods stay.
 
 **New in 0.2.0**
 
@@ -28,9 +38,10 @@ code, picture, sound or BIOS of Sony is in it.
 
 | Tested | macOS (Apple Silicon) | Windows | Linux |
 |---|---|---|---|
-| Kit set up from a disc | yes | not tested | not tested |
+| Kit set up from a disc | yes | yes | yes |
+| The game starts | yes | yes | yes |
 | HD textures, seen in the title menu and the first street of Rome | yes | not tested | not tested |
-| Update from 0.2.0: card save, settings and save states kept (an old save state: disc textures, see above) | yes | not tested | not tested |
+| Update from 0.2.1: card save, settings and save states kept | yes | not tested | not tested |
 | Save, quit, load | yes | not tested | not tested |
 
 Unofficial fan project, not connected to the owners of Tomb Raider. Keep the built game for yourself.

@@ -2,7 +2,7 @@
 
 Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
-Version 0.2.1. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
+Version 0.3.0. psxrecomp 1acccd5cf4; recomp-ui c40e9d59d1
 
 ## Editions of the disc: one program each
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
@@ -49,6 +49,7 @@ Version 0.2.1. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 ## tools
 - `checks.py`: [folder]: quick checks of a game repository, without a build and without game data.
 - `heavy_lock.sh`: shared from the notes folder (shared/heavy_lock.sh), v7: a queue inside the same queue does not block, a priority is a head start, three hours for 1, ...
+- `strip_setup_test_data.py`: Remove memory-card and save-state data from player setup kits.
 
 ## tools/assets
 - `dualpass.py` [source --out --ai --gpu --ai-cache --directml --launcher --jobs]: "DualPass HD", one tool for every game.
@@ -69,6 +70,7 @@ Version 0.2.1. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 - `generate.sh`: the game's C from the owner's disc (ISO/).
 - `hd.py`: New Game into Rome with the HD mod on; at the title, in the first street, after a walk, in the inventory, in the pause: a picture and the engine's ...
 - `hd.sh`: pack [level file numbers]: makes the HD pack (those level files only, or the whole disc without one).
+- `hd_miss.py`: <folder>: which textured primitives of the film's scene find no picture of the pack, and why.
 - `kit_hd.sh`: look <set up kit folder> pictures of the launcher's Mods page (logs/kit-hd/), to find the HD switch kit_hd.sh on <set up kit folder> "x,y x,y" clicks ...
 - `level.py`: find | end: the end of the first level.
 - `level.sh`: level.py find on the developer build, its card set aside first (never deleted).
@@ -86,7 +88,7 @@ Version 0.2.1. psxrecomp c0a9650db6; recomp-ui c40e9d59d1
 - `update.sh`: <public version's kit.zip> <new kit.zip> <new folder> rules C53, C78 and C83, by the player's path.
 - `walk.py`: "<steps>": press what the steps say and take a picture after each; for finding the way through a menu whose memory is not known.
 - `walls.py`: <folder>: the film's HD run again (film.py, same inputs, same pictures), and at PICKS what the engine drew there: the draws that asked for a ...
-- `walls.sh`: what stays original in the film's scene (walls.py): the HD pack, the measure build, then logs/walls with the pictures, walls.json, the dumped ...
+- `walls.sh`: [script]: what stays original in the film's scene (walls.py): the HD pack, the measure build, then logs/walls with the pictures, walls.json, the ...
 
 ## tools/study
 - `file_refs.py`: <disc.cue or track01.bin> <program> [--base 0x...] [--words N]: names of disc files inside the program, with the pointers to them and the N words ...

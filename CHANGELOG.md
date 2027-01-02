@@ -2,6 +2,15 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 (2027-01-02)
+
+- Newer common engine, with its corrections of sound, display and HD textures.
+- Windows: the set-up builds in folders with long names (up to 128 characters) and names the first error when a folder cannot be used.
+- Linux: a failed download of a build tool no longer leaves the game running slowly.
+- The kits no longer carry the test memory cards of the engine.
+- Correction of what 0.2.1 said about its 30-minute test: Lara moved for about 12 of those minutes, then stayed on one spot.
+- With HD textures, the loading screen keeps its original picture.
+
 ## 0.2.1 (2026-12-29)
 
 - **Repaired: with HD textures on, loading a save state showed the disc's textures** until the game loaded its next level. Save states made
